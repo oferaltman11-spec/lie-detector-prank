@@ -32,7 +32,7 @@
       "url": "https://mosaicstudioshq.com/lie-detector-prank/",
       "applicationCategory": "GameApplication",
       "operatingSystem": "Any (runs in your web browser)",
-      "description": "A fake lie detector game for parties with a fingerprint scanner, live biometric readout, a classic scrolling polygraph chart and TRUTH or LIE verdicts. Fib Finder is a prank game, not a real lie detector. Results are random or set by the operator.",
+      "description": "A fake lie detector game for parties with a fingerprint scanner, live biometric readout, a scrolling examiner-style polygraph chart, a chart-only operator mode and TRUTH or LIE verdicts. Fib Finder is a prank game, not a real lie detector. Results are random or set by the operator.",
       "offers": [
         { "@type": "Offer", "name": "Lie detector prank game", "price": "0", "priceCurrency": "USD" },
         { "@type": "Offer", "name": "Puppet Mode 48-hour intro", "price": "0.99", "priceCurrency": "USD" },
@@ -45,8 +45,9 @@
       "mainEntity": [
         { "@type": "Question", "name": "Is Fib Finder a real lie detector test?", "acceptedAnswer": { "@type": "Answer", "text": "No. Fib Finder is a prank game, not a real lie detector. Results are random or set by the operator. Don't use it to accuse anyone or settle real disputes." } },
         { "@type": "Question", "name": "How are the results decided?", "acceptedAnswer": { "@type": "Answer", "text": "In normal play every verdict comes from your browser's cryptographic random number generator: roughly 44% TRUTH, 44% LIE and 12% INCONCLUSIVE. The scanner, pulse and chart are animations. If the operator uses Puppet Mode, the operator chooses the next verdict." } },
-        { "@type": "Question", "name": "How does Puppet Mode work?", "acceptedAnswer": { "@type": "Answer", "text": "Puppet Mode lets the operator secretly choose the next verdict. On a computer press T for TRUTH, F or L for LIE, or I for INCONCLUSIVE. On a phone tap the top-left corner of the scanner panel for TRUTH or the top-right corner for LIE (double-tap a corner for INCONCLUSIVE), or rest a thumb on the left or right edge during the scan. One call at a time: a new call replaces the old one and it is used up after one scan." } },
-        { "@type": "Question", "name": "What is the classic polygraph style?", "acceptedAnswer": { "@type": "Answer", "text": "It draws a scrolling chart like an analog polygraph, with breathing (pneumo), skin conductance (EDA) and cardio channels. A LIE verdict shows a dramatic reaction in the lines, while TRUTH stays calm. It is an animation and measures nothing." } },
+        { "@type": "Question", "name": "How does Puppet Mode work?", "acceptedAnswer": { "@type": "Answer", "text": "Puppet Mode lets the operator secretly choose the next verdict. On a computer press T for TRUTH, F or L for LIE, or I for INCONCLUSIVE. On a phone tap the top-left corner of the scanner panel for TRUTH or the top-right corner for LIE (double-tap a corner for INCONCLUSIVE), or rest a thumb on the left or right edge during the scan. In chart-only mode, make the call first, then tap the chart when the subject answers. One call at a time: a new call replaces the old one and it is used up after one answer." } },
+        { "@type": "Question", "name": "What is the classic polygraph style?", "acceptedAnswer": { "@type": "Answer", "text": "It draws a scrolling examiner chart with two breathing (pneumo) channels, skin conductance (EDA), cardio and a seat-movement channel. On a LIE the EDA line climbs steeply, the cardio baseline steps up and the breathing flattens before a big sigh; on a TRUTH the lines stay calm and drift slightly down. A score row then appears, such as −6 · DI. It is an animation and measures nothing." } },
+        { "@type": "Question", "name": "What is chart-only mode?", "acceptedAnswer": { "@type": "Answer", "text": "Chart only is an operator mode: a full-screen live polygraph chart with no scanner, countdown or pop-up. Ask a question, then click or tap the chart (or press Space) the moment the subject answers. The answer is marked on the chart and the lines react: climbing for a lie, calm for the truth. Without Puppet Mode each reaction is random." } },
         { "@type": "Question", "name": "Can I use it in full screen at a party?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Tap Full screen and the scanner fills the phone. Pass the phone around, have the subject hold the pad and ask your question out loud. Keyboard and hidden tap controls keep working in full screen." } },
         { "@type": "Question", "name": "How much does Puppet Mode cost?", "acceptedAnswer": { "@type": "Answer", "text": "The game is free, and you can try Puppet Mode free with a visible preview tag. Unlocking it with no tag is $0.99 USD for 48 hours (then $2.99 USD every 2 weeks unless cancelled), $2.99 USD every 2 weeks, or $9.99 USD once for lifetime access." } },
         { "@type": "Question", "name": "What questions are good for a lie detector game?", "acceptedAnswer": { "@type": "Answer", "text": "Light, silly ones: Have you ever re-gifted a present? Did you really brush your teeth for two minutes? Have you ever replied 'sounds good' without reading the email? Fib Finder has a built-in deck of party, couples, family and office icebreaker questions." } }
@@ -95,6 +96,7 @@
   @media (min-width: 960px) { .grid { grid-template-columns: minmax(0, 1fr) 360px; align-items: start; } .hero { padding: 6px 0 20px; } }
 
   /* ---------- stage (the device) ---------- */
+  .stage:focus { outline: none; }
   .stage { position: relative; background: radial-gradient(120% 70% at 50% 0%, #1b2a38 0%, #0d131b 70%); border: 1px solid rgba(57,230,200,0.18); border-radius: 24px; padding: 10px 14px 8px; overflow: hidden; box-shadow: 0 18px 50px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.05); user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; display: flex; flex-direction: column; }
   .s-top { display: flex; justify-content: space-between; align-items: center; font-family: 'JetBrains Mono', monospace; font-size: 0.68rem; letter-spacing: 0.08em; color: rgba(232,241,245,0.6); min-height: 30px; text-transform: uppercase; }
   .rec { display: inline-flex; align-items: center; gap: 6px; }
@@ -118,15 +120,29 @@
   .meter i.on.mid { background: var(--amb); }
   .meter i.on.hi { background: var(--lie); }
   /* classic polygraph */
-  .chartbox { position: relative; border-radius: 10px; overflow: hidden; background: #f6f2e6; box-shadow: inset 0 0 0 1px rgba(0,0,0,0.25); display: none; }
-  .chartbox canvas { display: block; width: 100%; height: 280px; }
-  .stage[data-style="classic"] .chartbox { display: block; }
-  .stage[data-style="classic"] .monitor { display: none; }
-  .stamp { position: absolute; left: 50%; bottom: 10px; transform: translateX(-50%) rotate(-2deg); font-family: 'Chakra Petch', sans-serif; font-weight: 700; font-size: clamp(0.7rem, 2.6vw, 0.95rem); letter-spacing: 0.06em; text-align: center; padding: 5px 12px 4px; border: 2.5px solid currentColor; border-radius: 6px; background: rgba(246,242,230,0.9); display: none; width: max-content; max-width: 92%; line-height: 1.25; }
-  .stamp small { display: block; font-family: 'DM Sans', sans-serif; font-weight: 500; font-size: 0.62rem; letter-spacing: 0.02em; color: #5f5a4e; margin-top: 2px; }
-  .stamp.show { display: block; animation: stampIn .35s cubic-bezier(.2,1.6,.4,1); }
-  .stamp.t { color: #138a4a; } .stamp.l { color: #c8172b; } .stamp.i { color: #b86e00; }
-  @keyframes stampIn { from { transform: translateX(-50%) rotate(-8deg) scale(1.6); opacity: 0; } }
+  .chartbox { position: relative; border-radius: 6px; overflow: hidden; background: #FAFAF7; box-shadow: inset 0 0 0 1px rgba(0,0,0,0.25); display: none; }
+  .chartbox canvas { display: block; width: 100%; height: 300px; }
+  .stage[data-style="classic"] .chartbox, .stage[data-style="chart"] .chartbox { display: block; }
+  .stage[data-style="classic"] .monitor, .stage[data-style="chart"] .monitor, .stage[data-style="chart"] .padcol { display: none; }
+  .stage[data-style="classic"] .s-top, .stage[data-style="chart"] .s-top { display: none; }
+  .stage[data-style="classic"] { padding-top: 12px; }
+  .stage[data-style="chart"] { padding: 10px; }
+  .stage[data-style="chart"] .chartbox { cursor: crosshair; touch-action: manipulation; }
+  .stage[data-style="chart"] .chartbox canvas { height: min(68vh, 520px); }
+  .stage[data-style="chart"] .qline { min-height: 0; padding: 0 8% 6px; font-size: 0.92rem; }
+  .stage[data-style="chart"] .qline.dim { display: none; }
+  body:not(.fsmode) .stage[data-style="chart"] .s-foot { display: none; }
+  /* examiner score tally (inside the instrument, clinical look) */
+  .tally { position: absolute; left: 8px; bottom: 24px; z-index: 2; display: none; min-width: 190px; max-width: calc(100% - 16px); background: rgba(255,255,255,0.94); border: 1px solid #C9CDD2; border-radius: 3px; box-shadow: 0 1px 3px rgba(0,0,0,0.12); font: 11px/1.45 Consolas, 'JetBrains Mono', monospace; color: #202124; padding: 4px 7px 5px; pointer-events: none; }
+  .tally.show { display: block; }
+  @media (max-width: 560px) { .tally { font-size: 10px; min-width: 0; padding: 3px 6px; bottom: 22px; left: 4px; } .tally .t-h { display: none; } }
+  .tally .t-h { font: 600 10px/1.4 Tahoma, 'Segoe UI', sans-serif; color: #5F6368; letter-spacing: 0.04em; text-transform: uppercase; border-bottom: 1px solid #E3E5E8; margin-bottom: 2px; padding-bottom: 1px; }
+  .tally .t-r { white-space: pre; }
+  .tally .t-r.set::after { content: " SET"; color: #fff; background: #D93025; font-weight: 700; font-size: 9px; padding: 0 3px; border-radius: 2px; margin-left: 4px; }
+  .tally .t-tot { border-top: 1px solid #E3E5E8; margin-top: 2px; padding-top: 2px; font-weight: 700; white-space: normal; }
+  .tally .t-tot.di { color: #B42318; } .tally .t-tot.ndi { color: #137333; } .tally .t-tot.inc { color: #B54708; }
+  .mvtoast { position: absolute; left: 50%; top: 34px; transform: translateX(-50%); z-index: 3; display: none; background: #FFF4E5; color: #8A3B00; border: 1px solid #F0A04B; border-radius: 3px; font: 700 12px/1.3 Tahoma, 'Segoe UI', sans-serif; letter-spacing: 0.03em; padding: 5px 12px; width: max-content; max-width: 90%; text-align: center; pointer-events: none; }
+  .mvtoast.show { display: block; }
 
   /* scanner pad */
   .padcol { display: flex; flex-direction: column; align-items: center; gap: 6px; }
@@ -147,7 +163,6 @@
   .status { text-align: center; font-size: 0.82rem; color: rgba(232,241,245,0.65); min-height: 1.3em; }
   .count { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-family: 'Chakra Petch', sans-serif; font-weight: 700; font-size: calc(var(--pad) * 0.36); color: #ffd38a; text-shadow: 0 0 20px rgba(255,176,32,0.6); pointer-events: none; }
   .s-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 6px; min-height: 36px; }
-  .note-fun { margin: 0 auto; font-size: 0.68rem; color: rgba(232,241,245,0.45); letter-spacing: 0.04em; }
   .mini { width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--line); background: rgba(255,255,255,0.04); display: inline-flex; align-items: center; justify-content: center; cursor: pointer; }
   .mini svg { width: 16px; height: 16px; }
   .fs-only { display: none !important; }
@@ -159,13 +174,11 @@
   .zone.tr { top: 0; right: 0; width: 28%; height: 64px; }
   .zone.l { top: 64px; bottom: 56px; left: 0; width: clamp(40px, 12%, 70px); }
   .zone.r { top: 64px; bottom: 56px; right: 0; width: clamp(40px, 12%, 70px); }
-  .pdot { position: absolute; right: 9px; bottom: 9px; width: 3px; height: 3px; border-radius: 50%; background: transparent; pointer-events: none; }
-  .pdot.on { background: rgba(232,241,245,0.22); }
 
   /* free "try it" preview of Puppet Mode */
   .ptag { position: absolute; bottom: 48px; left: 50%; transform: translateX(-50%); z-index: 6; display: none; width: max-content; max-width: calc(100% - 150px); background: #e5372b; color: #fff; border: none; font: inherit; font-size: 0.76rem; font-weight: 700; line-height: 1.3; text-align: center; padding: 5px 12px; border-radius: 12px; box-shadow: 0 4px 14px rgba(0,0,0,0.45); cursor: pointer; }
   .ptag.show { display: block; }
-  .stage[data-style="classic"] .ptag { bottom: auto; top: 66px; }
+  .stage[data-style="classic"] .ptag, .stage[data-style="chart"] .ptag { bottom: auto; top: 44px; max-width: calc(100% - 40px); }
   .ptag u { text-underline-offset: 2px; white-space: nowrap; }
   body.paid .ptag, body.paid .try-only { display: none !important; }
 
@@ -176,6 +189,12 @@
   .try-btn { display: inline-flex; align-items: center; gap: 6px; background: rgba(229,55,43,0.14); color: #ffb4ad; border: 1px solid rgba(229,55,43,0.55); border-radius: 999px; padding: 7px 14px; font-size: 0.84rem; font-weight: 700; cursor: pointer; }
   .try-line { font-size: 0.78rem; color: var(--ink2); text-align: center; max-width: 44ch; }
   .try-line b { color: var(--ink); }
+  .tools { display: none; flex-wrap: wrap; justify-content: center; gap: 6px; }
+  .tools.show { display: flex; }
+  .tools button { border: 1px solid var(--line); background: var(--panel); color: var(--ink2); border-radius: 999px; padding: 6px 12px; font-size: 0.8rem; font-weight: 700; cursor: pointer; }
+  .tools button[aria-pressed="true"] { border-color: var(--cy); color: var(--cy); }
+  .tools-hint { font-size: 0.75rem; color: var(--ink3); text-align: center; max-width: 52ch; }
+  .tools-hint kbd { font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; border: 1px solid var(--line); border-radius: 4px; padding: 0 4px; color: var(--ink2); }
   .bigfs { display: inline-flex; align-items: center; gap: 8px; background: var(--panel2); border: 1px solid rgba(57,230,200,0.4); color: var(--ink); border-radius: 12px; padding: 10px 18px; font-weight: 700; cursor: pointer; font-size: 0.95rem; }
   .stage.pulse .zone { animation: zpulse 1.2s ease 2; }
   @keyframes zpulse { 50% { background: rgba(229,55,43,0.28); } }
@@ -184,15 +203,23 @@
   body.fsmode { overflow: hidden; }
   body.fsmode .stage { position: fixed; inset: 0; z-index: 40; border-radius: 0; border: none; height: 100vh; height: 100dvh; padding: max(10px, env(safe-area-inset-top)) max(14px, env(safe-area-inset-right)) max(8px, env(safe-area-inset-bottom)) max(14px, env(safe-area-inset-left)); }
   body.fsmode .s-body { flex: 1; min-height: 0; justify-content: space-evenly; }
-  body.fsmode { --pad: min(52vw, 30vh, 240px); }
+  body.fsmode { --pad: min(48vw, 24vh, 220px); }
   body.fsmode .qline { font-size: 1.15rem; }
-  body.fsmode .chartbox canvas { height: 38vh; }
+  body.fsmode .chartbox canvas { height: 50vh; }
+  body.fsmode .stage[data-style="chart"] { padding: max(4px, env(safe-area-inset-top)) max(4px, env(safe-area-inset-right)) max(4px, env(safe-area-inset-bottom)) max(4px, env(safe-area-inset-left)); }
+  body.fsmode .stage[data-style="chart"] .s-body { justify-content: stretch; }
+  body.fsmode .stage[data-style="chart"] .qline { display: none; }
+  body.fsmode .stage[data-style="chart"] .display { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+  body.fsmode .stage[data-style="chart"] .chartbox { flex: 1; min-height: 0; display: flex; flex-direction: column; border-radius: 0; }
+  body.fsmode .stage[data-style="chart"] .chartbox canvas { height: auto; flex: 1; min-height: 0; }
+  body.fsmode .stage[data-style="chart"] .s-foot { position: absolute; right: max(8px, env(safe-area-inset-right)); bottom: max(26px, calc(env(safe-area-inset-bottom) + 22px)); margin: 0; min-height: 0; flex-direction: column; gap: 6px; z-index: 5; }
+  body.fsmode .stage[data-style="chart"] .mini { background: rgba(0,0,0,0.05); border-color: rgba(0,0,0,0.12); color: #5F6368; }
   body.fsmode .monitor canvas { height: 18vh; }
   @media (orientation: landscape) {
     body.fsmode .s-body { flex-direction: row; align-items: stretch; gap: 16px; }
     body.fsmode .display { flex: 1; min-width: 0; display: flex; flex-direction: column; justify-content: center; }
     body.fsmode .chartbox, body.fsmode .monitor { flex: 1; display: flex; flex-direction: column; }
-    body.fsmode .stage[data-style="verdict"] .chartbox, body.fsmode .stage[data-style="classic"] .monitor { display: none; }
+    body.fsmode .stage[data-style="verdict"] .chartbox, body.fsmode .stage[data-style="classic"] .monitor, body.fsmode .stage[data-style="chart"] .monitor { display: none; }
     body.fsmode .chartbox canvas { height: 100%; flex: 1; min-height: 0; }
     body.fsmode .monitor canvas { height: auto; flex: 1; min-height: 0; }
     body.fsmode .padcol { justify-content: center; padding-right: clamp(40px, 9vw, 90px); }
@@ -218,7 +245,6 @@
   .v-sub { font-size: 1.05rem; color: rgba(255,255,255,0.88); max-width: 30ch; }
   .v-q { font-size: 0.85rem; color: rgba(255,255,255,0.6); margin-top: 6px; max-width: 40ch; overflow-wrap: anywhere; }
   .v-next { margin-top: 22px; background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.35); color: #fff; border-radius: 999px; padding: 11px 24px; font-weight: 700; font-size: 0.95rem; cursor: pointer; }
-  .v-fun { position: absolute; bottom: max(14px, env(safe-area-inset-bottom)); left: 0; right: 0; font-size: 0.7rem; color: rgba(255,255,255,0.5); letter-spacing: 0.05em; }
   .v-tag { position: absolute; top: max(14px, env(safe-area-inset-top)); left: 50%; transform: translateX(-50%); background: #e5372b; color: #fff; font-size: 0.78rem; font-weight: 700; padding: 5px 12px; border-radius: 12px; width: max-content; max-width: 92%; display: none; border: none; cursor: pointer; }
   .v-tag.show { display: block; }
 
@@ -312,6 +338,7 @@
   body.paid .sheet .free-only { display: none; }
 
   @media (max-width: 480px) { .top .plans-pill { display: none; } .logo { font-size: 1.15rem; } .icon-btn { width: 34px; height: 34px; } .pill { padding: 6px 11px; font-size: 0.8rem; } }
+  @media (max-width: 480px) { .seg button { padding: 7px 10px; font-size: 0.78rem; } }
   @media (max-width: 350px) { .pill .lbl-long { display: none; } }
   @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition: none !important; } }
 </style>
@@ -334,7 +361,7 @@
 
   <main class="grid">
     <div>
-      <section class="stage" id="stage" data-style="verdict" aria-label="Lie detector scanner">
+      <section class="stage" id="stage" data-style="verdict" aria-label="Lie detector scanner" tabindex="-1">
         <div class="s-top" aria-hidden="true">
           <span class="rec"><i></i><span id="recLbl">REC · Session 01</span></span>
           <span id="subjLbl">Subject: Guest</span>
@@ -351,7 +378,8 @@
             </div>
             <div class="chartbox">
               <canvas id="chart" aria-label="Polygraph chart" role="img"></canvas>
-              <div class="stamp" id="stamp" role="status"></div>
+              <div class="tally" id="tally" role="status" aria-live="polite"><div class="t-h" id="tHead">Scores · 7-position</div><div id="tRows"></div><div class="t-tot" id="tTot"></div></div>
+              <div class="mvtoast" id="mvToast" role="alert">SUBJECT MOVEMENT — PLEASE SIT STILL</div>
             </div>
           </div>
           <div class="padcol">
@@ -370,7 +398,7 @@
         </div>
         <div class="s-foot">
           <button class="mini fs-only" id="fsExit" type="button" aria-label="Exit full screen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg></button>
-          <span class="note-fun">for fun · not a real test</span>
+          <button class="mini fs-only" id="fsStyle" type="button" aria-label="Switch display style"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h3l2-6 3 12 3-9 2 3h5"/></svg></button>
           <button class="mini fs-only" id="fsSound" type="button" aria-label="Toggle sound"></button>
         </div>
         <div class="zone tl" id="zTL" aria-hidden="true"></div>
@@ -378,7 +406,6 @@
         <div class="zone l" id="zL" aria-hidden="true"></div>
         <div class="zone r" id="zR" aria-hidden="true"></div>
         <button class="ptag" id="ptag" type="button" aria-live="polite"></button>
-        <span class="pdot" id="pdot" aria-hidden="true"></span>
       </section>
 
       <div class="under">
@@ -386,10 +413,18 @@
         <div class="seg" role="group" aria-label="Display style">
           <button type="button" data-style="verdict" aria-pressed="true">Verdict screen</button>
           <button type="button" data-style="classic" aria-pressed="false">Classic polygraph</button>
+          <button type="button" data-style="chart" aria-pressed="false">Chart only</button>
         </div>
+        <div class="tools" id="tools">
+          <button type="button" id="acqtBtn" aria-pressed="false">Number test</button>
+          <button type="button" id="annBtn" aria-pressed="true">Examiner notes</button>
+          <button type="button" id="panelBtn" aria-pressed="false">Score panel</button>
+          <button type="button" id="saveBtn">Save chart</button>
+        </div>
+        <p class="tools-hint" id="toolsHint"></p>
         <div class="try-only free-only" style="display:flex;flex-direction:column;align-items:center;gap:6px">
           <button class="try-btn" id="tryBtn" type="button">✦ Try Puppet Mode free</button>
-          <p class="try-line">Press <b>T</b> (truth) or <b>F</b> / <b>L</b> (lie) before the scan, or tap the <b>top-left</b> / <b>top-right</b> corner of the scanner panel</p>
+          <p class="try-line">Press <b>T</b> (truth) or <b>F</b> / <b>L</b> (lie) before the answer, or tap the <b>top-left</b> / <b>top-right</b> corner of the scanner panel</p>
         </div>
       </div>
     </div>
@@ -423,7 +458,7 @@
   <article class="seo" id="about">
     <h2>A lie detector test prank for parties</h2>
     <p class="disclaimer">Fib Finder is a prank game, not a real lie detector. Results are random or set by the operator. Don't use it to accuse anyone or settle real disputes.</p>
-    <p>Fib Finder turns any phone into a theatrical fake lie detector. The subject presses a glowing fingerprint scanner, a live readout shows their "pulse" and "stress", and after a tense countdown the screen flashes <strong>TRUTH</strong> in green or <strong>LIE</strong> in red with an alarm buzz. Prefer the old-school look? Switch to the classic polygraph and watch ink pens scribble across scrolling chart paper. It is a lie detector game for laughs: nothing is measured, and every result is random unless the operator secretly picks it.</p>
+    <p>Fib Finder turns any phone into a theatrical fake lie detector. The subject presses a glowing fingerprint scanner, a live readout shows their "pulse" and "stress", and after a tense countdown the screen flashes <strong>TRUTH</strong> in green or <strong>LIE</strong> in red with an alarm buzz. Prefer the examiner look? Switch to the classic polygraph and watch five live channels scroll across the chart, or pick <strong>Chart only</strong> for a full-screen operator chart you mark with a tap when the subject answers. It is a lie detector game for laughs: nothing is measured, and every result is random unless the operator secretly picks it.</p>
 
     <h3>How to run the lie detector game</h3>
     <ol>
@@ -432,28 +467,31 @@
       <li>The subject holds their thumb on the pad until the ring fills. On a computer, press Space or Enter.</li>
       <li>Wait for the analysis countdown, then enjoy the reveal. Tap to go to the next question.</li>
     </ol>
+    <p><strong>Chart-only mode:</strong> start it, let the 10-second baseline run, then ask your question and tap the chart the moment the subject answers. The chart marks the answer and the lines tell the story. Try the <em>Number test</em> too: the subject secretly picks a number from 3 to 7 and answers "No" to every number you ask, and the chart circles the one that reacted.</p>
     <p>Pass the phone around the circle and let everyone take a turn as examiner. Session history and a scoreboard track who got the most "lies".</p>
 
     <h3>Question ideas that keep it fun</h3>
     <p>Keep it light: "Have you ever re-gifted a present?", "Did you really brush your teeth for two minutes?", "Have you ever replied 'sounds good' without reading the email?" The built-in deck has party, couples-friendly, family and office icebreaker questions. Skip anything that could genuinely hurt someone; the joke works best when the stakes are silly.</p>
 
     <h3>How real polygraphs work (and why this one is just for fun)</h3>
-    <p>A real polygraph records body signals on several channels at once: two pneumograph belts track breathing, electrodermal sensors track tiny changes in skin sweat, and a blood-pressure cuff traces the pulse. Examiners look for changes after each question. Even with the real equipment, nervousness, fear and many other things can trigger the same reactions, which is why polygraph results are widely disputed. Fib Finder's classic chart imitates that look with animation only. A screen can't read your body through a fingerprint picture, so treat every verdict as a punchline.</p>
+    <p>A real polygraph records body signals on several channels at once: two pneumograph belts track breathing, electrodermal sensors track tiny changes in skin sweat, and a blood-pressure cuff traces the pulse. Examiners look for changes after each question. Even with the real equipment, nervousness, fear and many other things can trigger the same reactions, which is why polygraph results are widely disputed. Fib Finder's chart imitates that look, down to the question marks, the examiner's numerical scores and the DI / NDI calls, with animation only. A screen can't read your body through a fingerprint picture, so treat every verdict as a punchline.</p>
 
     <h3>How Puppet Mode works</h3>
     <p><strong>Puppet Mode</strong> lets the operator secretly choose the next verdict while it looks like the machine decided:</p>
     <ul>
       <li><strong>Keyboard:</strong> <kbd>T</kbd> = TRUTH, <kbd>F</kbd> or <kbd>L</kbd> = LIE, <kbd>I</kbd> = INCONCLUSIVE, <kbd>Backspace</kbd> clears. Works in full screen too.</li>
       <li><strong>Phone:</strong> while you hold the phone out, tap the top-left corner of the scanner panel for TRUTH or the top-right corner for LIE. Double-tap a corner for INCONCLUSIVE, or hold a top corner for a second to clear. You can also rest your thumb on the left edge (TRUTH) or right edge (LIE) during the scan.</li>
+      <li><strong>Chart only:</strong> make the call the same way, then click or tap anywhere on the chart when the subject answers. The corner taps never count as the answer.</li>
     </ul>
-    <p>One call at a time: a new call replaces the old one, and it is used up after one scan. Scans without a call stay random. <strong>Try it free:</strong> the controls work before you buy, but a red preview tag stays on screen and the history marks the result <em>SET</em>. Unlocking removes them. <a href="pricing/">See Puppet Mode plans</a>.</p>
+    <p>One call at a time: a new call replaces the old one, and it is used up after one answer. Answers without a call stay random. <strong>Try it free:</strong> the controls work before you buy, but a red preview tag stays on screen and the history marks the result <em>SET</em>. Unlocking removes them. <a href="pricing/">See Puppet Mode plans</a>.</p>
 
     <h3 id="faq">Frequently asked questions</h3>
     <div class="faq">
       <details><summary>Is Fib Finder a real lie detector test?</summary><p>No. Fib Finder is a prank game, not a real lie detector. Results are random or set by the operator. Don't use it to accuse anyone or settle real disputes.</p></details>
       <details><summary>How are the results decided?</summary><p>In normal play every verdict comes from your browser's cryptographic random number generator: roughly 44% TRUTH, 44% LIE and 12% INCONCLUSIVE. The scanner, pulse and chart are animations. If the operator uses Puppet Mode, the operator chooses the next verdict.</p></details>
-      <details><summary>How does Puppet Mode work?</summary><p>Puppet Mode lets the operator secretly choose the next verdict. On a computer press T for TRUTH, F or L for LIE, or I for INCONCLUSIVE. On a phone tap the top-left corner of the scanner panel for TRUTH or the top-right corner for LIE (double-tap a corner for INCONCLUSIVE), or rest a thumb on the left or right edge during the scan. One call at a time: a new call replaces the old one and it is used up after one scan.</p></details>
-      <details><summary>What is the classic polygraph style?</summary><p>It draws a scrolling chart like an analog polygraph, with breathing (pneumo), skin conductance (EDA) and cardio channels. A LIE verdict shows a dramatic reaction in the lines, while TRUTH stays calm. It is an animation and measures nothing.</p></details>
+      <details><summary>How does Puppet Mode work?</summary><p>Puppet Mode lets the operator secretly choose the next verdict. On a computer press T for TRUTH, F or L for LIE, or I for INCONCLUSIVE. On a phone tap the top-left corner of the scanner panel for TRUTH or the top-right corner for LIE (double-tap a corner for INCONCLUSIVE), or rest a thumb on the left or right edge during the scan. In chart-only mode, make the call first, then tap the chart when the subject answers. One call at a time: a new call replaces the old one and it is used up after one answer.</p></details>
+      <details><summary>What is the classic polygraph style?</summary><p>It draws a scrolling examiner chart with two breathing (pneumo) channels, skin conductance (EDA), cardio and a seat-movement channel. On a LIE the EDA line climbs steeply, the cardio baseline steps up and the breathing flattens before a big sigh; on a TRUTH the lines stay calm and drift slightly down. A score row then appears, such as −6 · DI. It is an animation and measures nothing.</p></details>
+      <details><summary>What is chart-only mode?</summary><p>Chart only is an operator mode: a full-screen live polygraph chart with no scanner, countdown or pop-up. Ask a question, then click or tap the chart (or press Space) the moment the subject answers. The answer is marked on the chart and the lines react: climbing for a lie, calm for the truth. Without Puppet Mode each reaction is random.</p></details>
       <details><summary>Can I use it in full screen at a party?</summary><p>Yes. Tap Full screen and the scanner fills the phone. Pass the phone around, have the subject hold the pad and ask your question out loud. Keyboard and hidden tap controls keep working in full screen.</p></details>
       <details><summary>How much does Puppet Mode cost?</summary><p>The game is free, and you can try Puppet Mode free with a visible preview tag. Unlocking it with no tag is $0.99 USD for 48 hours (then $2.99 USD every 2 weeks unless cancelled), $2.99 USD every 2 weeks, or $9.99 USD once for lifetime access. <a href="pricing/">Compare plans</a>.</p></details>
       <details><summary>What questions are good for a lie detector game?</summary><p>Light, silly ones: Have you ever re-gifted a present? Did you really brush your teeth for two minutes? Have you ever replied 'sounds good' without reading the email? Fib Finder has a built-in deck of party, couples, family and office icebreaker questions.</p></details>
@@ -476,7 +514,6 @@
   <div class="v-sub" id="vSub"></div>
   <div class="v-q" id="vQ"></div>
   <button class="v-next" id="vNext" type="button">Next question</button>
-  <div class="v-fun">for fun · not a real test</div>
 </div>
 
 <div id="toast" role="status" aria-live="polite"><div id="toastMsg"></div><button id="toastAct" type="button" hidden></button><button class="x" id="toastX" type="button" aria-label="Dismiss">×</button></div>
@@ -491,13 +528,14 @@
     <div class="howto">
       <div><b>On a computer</b><kbd>T</kbd> truth · <kbd>F</kbd> / <kbd>L</kbd> lie · <kbd>I</kbd> inconclusive · <kbd>Backspace</kbd> clears. Space starts a scan.</div>
       <div><b>On a phone</b>Tap the top-left corner of the scanner panel for TRUTH, top-right for LIE, double-tap for INCONCLUSIVE. Or rest your thumb on the left / right edge during the scan.</div>
+      <div><b>Chart only</b>Make the call, then click or tap the chart when the subject answers. The lines react your way.</div>
       <div><b>Stealth</b><kbd>Shift</kbd>+<kbd>S</kbd>, or hold the Fib Finder logo on a phone, hides everything but the scanner.</div>
     </div>
     <div class="free-only">
       <ul class="perks">
         <li>No preview tag, no SET marks</li>
         <li>One-call-at-a-time control of the next verdict</li>
-        <li>Works in full screen, on phones and computers</li>
+        <li>Works in full screen and chart-only mode, on phones and computers</li>
       </ul>
       <a class="cta" href="pricing/">See plans <span>from $0.99</span></a>
       <p class="note">Secure checkout by Stripe · Lifetime option available</p>
@@ -581,10 +619,10 @@ document.addEventListener('click', (e) => {
 });
 
 // ===== state =====
-let state = { history: [], style: 'verdict', sound: true, cat: 'party', subject: '', stealth: false };
+let state = { history: [], style: 'verdict', sound: true, cat: 'party', subject: '', stealth: false, annot: true, panel: false };
 try { Object.assign(state, JSON.parse(localStorage.getItem(STATE_KEY)) || {}); } catch (e) {}
 if (!Array.isArray(state.history)) state.history = [];
-if (state.style !== 'classic') state.style = 'verdict';
+if (!['classic', 'chart'].includes(state.style)) state.style = 'verdict';
 function save() { try { localStorage.setItem(STATE_KEY, JSON.stringify(state)); } catch (e) {} }
 
 let hasPaid = false;
@@ -639,62 +677,272 @@ $('subject').addEventListener('keydown', (e) => { if (e.key === 'Enter') e.targe
   $('meter').innerHTML = '<i></i>'.repeat(20);
 })();
 
-// ===== physiological signal model (pure animation; drives both styles) =====
-const SR = 50;                         // samples per second
-const BUF = SR * 24;                   // 24 s of history
-const CH = ['p1', 'p2', 'eda', 'card'];
-const buf = { p1: new Float32Array(BUF), p2: new Float32Array(BUF), eda: new Float32Array(BUF), card: new Float32Array(BUF) };
-let head = 0, total = 0;               // ring buffer write index, samples written
-const M = { t: 0, bPh: 0, hPh: 0, bAmp: 1, bRate: 0.27, hr: 70, cBase: 0, eda: 0, arousal: 0, arousalT: 0,
-  reactT: -999, reactType: null, edaResid: 0, n1: 0, n2: 0, n3: 0, n4: 0, sighDone: false, edaReact: 0 };
-const markers = [];                    // {s: sample index, label}
-function breathShape(f) { return f < 0.42 ? (1 - Math.cos(Math.PI * f / 0.42)) / 2 : (1 + Math.cos(Math.PI * (f - 0.42) / 0.58)) / 2; }
-function pulseShape(p) {
-  if (p < 0.08) return p / 0.08;
-  if (p < 0.30) return 1 - 0.62 * ((p - 0.08) / 0.22);
-  if (p < 0.40) return 0.38 + 0.13 * Math.sin(((p - 0.30) / 0.10) * Math.PI);
-  return 0.38 * Math.pow(1 - (p - 0.40) / 0.60, 1.2);
+// ===== physiological signal model (pure animation; drives every style) =====
+// Units: every channel value is a fraction of its own lane height (0 = lane middle, +up). See _qa/REALISM_SPEC.md.
+const SR = 50, BUF = SR * 90;
+const LANES = [
+  { k: 'p2', name: 'P2 Thoracic', short: 'P2', g: 6, col: '#1F4FD1', share: 0.18, lw: 1.6 },
+  { k: 'p1', name: 'P1 Abdominal', short: 'P1', g: 6, col: '#3AA0D8', share: 0.18, lw: 1.6 },
+  { k: 'eda', name: 'EDA  Auto', short: 'EDA', g: 4, col: '#138A36', share: 0.32, lw: 1.6 },
+  { k: 'card', name: 'Cardio  62 mmHg', short: 'Cardio', g: 3, col: '#C8102E', share: 0.20, lw: 1.4 },
+  { k: 'seat', name: 'Seat Act', short: 'Seat', g: 2, col: '#6B4CA8', share: 0.12, lw: 1.6 },
+];
+const buf = {}; LANES.forEach(l => { buf[l.k] = new Float32Array(BUF).fill(NaN); });
+let head = 0, total = 0;
+const rnd = (a, b) => a + Math.random() * (b - a);
+const jit = (v, p = 0.15) => v * (1 + (Math.random() * 2 - 1) * p);
+const lat = (v) => v + (Math.random() * 2 - 1) * 0.3;
+const sine = (x) => x <= 0 ? 0 : x >= 1 ? 1 : (1 - Math.cos(Math.PI * x)) / 2;        // easeInOutSine
+const outQuad = (x) => x <= 0 ? 0 : x >= 1 ? 1 : 1 - (1 - x) * (1 - x);
+const outCubic = (x) => x <= 0 ? 0 : x >= 1 ? 1 : 1 - Math.pow(1 - x, 3);
+const bell = (z) => Math.exp(-z * z);
+const pick = (a) => a[randInt(a.length)];
+// phasic skin-conductance response r(t) = A·k·(e^(−t/τd) − e^(−t/τr)), k normalises the peak to A
+function mkPh(A, tr, td, on) { const tp = Math.log(td / tr) * tr * td / (td - tr); return { A, tr, td, on, k: 1 / (Math.exp(-tp / td) - Math.exp(-tp / tr)) }; }
+function ph(p, x) { const t = x - p.on; return t <= 0 ? 0 : p.A * p.k * (Math.exp(-t / p.td) - Math.exp(-t / p.tr)); }
+
+// this "subject" (re-randomised at every load so nothing looks looped)
+const SUBJ = { rate: rnd(13.5, 16.5) / 60, hr: rnd(66, 78), a2: jit(0.40, 0.08), a1: jit(0.32, 0.08), pulse: jit(0.22, 0.08),
+  wPh: rnd(0, 6), wF: rnd(0.02, 0.04), rPh: rnd(0, 6) };
+const M = { t: 0, bPh: 0, rate: SUBJ.rate, amp: 1, cycAmp: 1, cycRate: 1, cycQ: [], bBase: 0, hPh: 0, hr: SUBJ.hr, cBase: 0,
+  hab: 0, edaCtr: null, ctrBudget: 0.2, beatJ: 1, beatH: 1, supOn: null, supBlock: -99, edaPh: 0, stopT: 0, seat: 0, seatT: 0, nextSeat: 25, nextNS: 15, nextArt: 55,
+  arousal: 0, arousalT: 0, startT: -99, baseEnd: -99, cuffT: -99, stopped: false, lastMarkT: -99,
+  gain: { p2: 6, p1: 6, eda: 4, card: 3, seat: 2 }, ctr: { p2: 0, p1: 0, eda: 0, card: 0, seat: 0 }, ctrFrom: null, ctrTo: null, ctrT: -99,
+  ema: { p2: 0, p1: 0, eda: 0, card: 0, seat: 0 }, last: { p2: 0, p1: 0, eda: 0, card: 0, seat: 0 } };
+const N = new Float32Array(10);                // 1/f-ish noise state (two OU processes per lane)
+const reactions = [];                          // running responses: they add up, the lines never reset
+const notes = [];                              // chart annotations by sample index: marks, codes, X/XX
+let sess = { s: 0, no: 0, q: 0, caseNo: '', exam: 'I-1', rows: [], acqt: null };   // acqt: { n: next number, target } while the number test runs
+
+function breathShape(f, holdF, pauseF) {        // 0 = end-expiration, 1 = peak inspiration
+  if (f < 0.4) return sine(f / 0.4);                                        // inhale: easeInOutSine over 40% of the cycle
+  if (f < 0.4 + holdF) return 1;                                            // 0.15 s hold at the crest
+  if (f >= 1 - pauseF) return 0;                                            // 0.3 s end-expiratory pause
+  const L = 0.6 - holdF - pauseF, x = (f - 0.4 - holdF) / L, tau = 0.35 / L, e = Math.exp(-1 / tau);
+  const g = (y) => (Math.exp(-y / tau) - e) / (1 - e), a = 0.12;            // exhale: exponential fall, rounded start
+  return x < a ? 1 - (1 - g(a)) * (1 - Math.cos(Math.PI / 2 * x / a)) : g(x);
 }
-const REACT = {
-  L: { eda: 1.7, hr: 22, base: 0.55, amp: 1.35, suppress: 0.38, sigh: 1.9 },
-  T: { eda: 0.12, hr: 3, base: 0.04, amp: 1.02, suppress: 1, sigh: 1 },
-  I: { eda: 0.8, hr: 10, base: 0.22, amp: 1.15, suppress: 0.7, sigh: 1.35 },
-};
+const PE = Math.exp(-0.53 / 0.3);
+function pulseShape(u) {                        // rounded cuff pulse (not ECG-like): upstroke, rounded crest, notch at ~55%, runoff
+  if (u < 0.12) return sine(u / 0.12);
+  if (u < 0.22) return 1 - 0.04 * sine((u - 0.12) / 0.10);                 // ~80 ms rounded plateau
+  if (u < 0.40) return 0.96 - 0.41 * sine((u - 0.22) / 0.18);              // down-slope to the dicrotic notch (0.55)
+  if (u < 0.47) return 0.55 + 0.06 * sine((u - 0.40) / 0.07);              // dicrotic rebound
+  return 0.61 * (Math.exp(-(u - 0.47) / 0.3) - PE) / (1 - PE);              // diastolic runoff
+}
+
+function addReaction(v) {
+  const r = { v, t0: M.t };
+  if (v === 'L') {
+    r.eda = mkPh(jit(0.62, 0.06), 0.9, 9, lat(1.0));
+    r.pOn = lat(0.5); r.pDur = rnd(5, 7); r.pSup = jit(0.3); r.pBase = jit(0.08);
+    r.apnea = Math.random() < 0.4 ? { on: lat(1.8), dur: rnd(3, 4) } : null;
+    r.cOn = lat(2); r.cStep = jit(0.18, 0.1); r.hrUp = jit(12); r.hrPk = lat(5);
+  } else if (v === 'T') {
+    r.drop = rnd(0.09, 0.11); r.dOn = lat(1);   // ≈ −8% visible after Auto recentring
+    r.blip = Math.random() < 0.3 ? mkPh(jit(0.04), 0.8, 2.5, lat(1.15)) : null;
+    r.cOff = rnd(-0.02, 0.02); r.hrOff = rnd(-2, 2); r.deep = Math.random() < 0.6;
+  } else if (v === 'I') {
+    r.kind = randInt(2) ? 'a' : 'b';
+    if (r.kind === 'a') { r.eda = mkPh(rnd(0.18, 0.22), 1, 4, lat(1.5)); r.cOn = lat(2); r.cStep = jit(0.05); r.hrUp = jit(4); r.hrPk = lat(4.5); }
+    else r.eStep = jit(0.1);
+  } else if (v === 'MV') { r.kind = 'b'; r.eStep = jit(0.08); }
+  reactions.push(r);
+  return r;
+}
+
 function stepModel() {
-  const dt = 1 / SR; M.t += dt;
-  const rT = M.t - M.reactT, R = REACT[M.reactType] || null;
-  M.arousal += (M.arousalT - M.arousal) * dt * 1.5;
-  const env = R ? smooth(1, 3, rT) * (1 - smooth(9, 17, rT)) : 0;
-  // breathing: suppressed then a sigh on a reaction
-  let ampT = 1 + 0.08 * Math.sin(M.t * 0.21), rateT = 0.27 + 0.02 * Math.sin(M.t * 0.07) + M.arousal * 0.04;
-  if (R && rT > 1 && rT < 5.4) { ampT = R.suppress; rateT += (1 - R.suppress) * 0.12; }
-  else if (R && rT >= 5.4 && rT < 5.4 + 1 / 0.22) { ampT = R.sigh; rateT = 0.22; }
-  if (M.reactType === 'I' && rT > 1 && rT < 9) ampT *= 0.85 + 0.3 * Math.sin(rT * 2.3);
-  M.bAmp += (ampT - M.bAmp) * dt * 1.6;
-  M.bRate += (rateT - M.bRate) * dt * 0.8;
-  M.bPh += M.bRate * dt;
+  const dt = 1 / SR; M.t += dt; const t = M.t;
+  let supMax = 0, supAmp = 1, apn = 0, sighWant = 0;
+  let ampF = 1, rateF = 1, pBase = 0, pAdd = 0, pJag = 0, eAdd = 0, cStep = 0, hrAdd = 0, pulseF = 1, cJump = 0, sAdd = 0;
+  for (let i = reactions.length - 1; i >= 0; i--) {
+    const r = reactions[i], x = t - r.t0;
+    if (x > 60) { reactions.splice(i, 1); continue; }
+    if (r.v === 'L' || r.v === 'T' || r.v === 'I') {             // answer artifact: speech blip + tiny seat bump, every answer
+      if (x < 0.5) pAdd += 0.05 * Math.sin(2 * Math.PI * 8.5 * x) * Math.sin(Math.PI * x / 0.5);
+      sAdd += 0.02 * bell((x - 0.25) / 0.2);
+    }
+    if (r.v === 'L') {
+      eAdd += ph(r.eda, x);
+      const sup = sine((x - r.pOn) / 1.2) * (1 - sine((x - r.pOn - r.pDur) / 0.8));
+      if (sup > supMax) { supMax = sup; supAmp = r.pSup; }          // overlapping lies merge: strongest one wins, never compounds
+      pBase += r.pBase * sup;
+      if (r.apnea) { const a = r.apnea; apn = Math.max(apn, sine((x - a.on) / 0.35) * (1 - sine((x - a.on - a.dur) / 0.35))); }
+      if (!r.sighQ && x > r.pOn + r.pDur - 0.3) { r.sighQ = true; sighWant = 1; }
+      const x2 = x - r.cOn, env = sine(x2 / 4) * (1 - outCubic((x2 - 7) / 8));
+      cStep += r.cStep * env; pulseF *= 1 - 0.1 * env;
+      hrAdd += r.hrUp * (x < r.hrPk ? sine((x - 1) / (r.hrPk - 1)) : 1 - sine((x - r.hrPk) / (14 - r.hrPk)));
+    } else if (r.v === 'T') {
+      eAdd -= r.drop * outQuad((x - r.dOn) / 8) * (1 - sine((x - 30) / 20));
+      if (r.blip) eAdd += ph(r.blip, x);
+      const env = sine((x - 1) / 4) * (1 - sine((x - 16) / 10));
+      cStep += r.cOff * env; hrAdd += r.hrOff * env;
+      if (r.deep && !r.dq && x > 3) { r.dq = true; M.cycQ.push({ a: 1.15, r: 0.92 }); }
+    } else if (r.v === 'I' && r.kind === 'a') {
+      eAdd += ph(r.eda, x);
+      const x2 = x - r.cOn, env = sine(x2 / 3) * (1 - outCubic((x2 - 5) / 6));
+      cStep += r.cStep * env;
+      hrAdd += r.hrUp * (x < r.hrPk ? sine((x - 1) / (r.hrPk - 1)) : 1 - sine((x - r.hrPk) / 6));
+      if (!r.iq && x > 1.2) { r.iq = true; M.cycQ.push({ a: 1.45, r: 1.4 }); }
+    }
+    if (r.kind === 'b') {                                         // movement artifact: seat spike, jagged pneumos, cardio jump, EDA too early
+      const x3 = x - 0.2;
+      if (x3 > 0 && x3 < 0.8) {
+        const w = Math.sin(Math.PI * x3 / 0.8);
+        sAdd += 0.3 * w * (0.75 + 0.25 * Math.sin(2 * Math.PI * 7 * x3));
+        pJag += 0.25 * w * Math.sin(2 * Math.PI * 6 * x3 + 1.6 * Math.sin(2 * Math.PI * 13 * x3));
+      }
+      cJump += 0.12 * bell((x - 0.65) / 0.3);
+      eAdd += r.eStep * outQuad((x - 0.3) / 0.35) * Math.exp(-Math.max(0, x - 0.65) / 6);
+    }
+    if (r.v === 'SW') pAdd -= 0.12 * bell((x - 0.25) / 0.14);       // swallow notch
+    if (r.v === 'SN') pAdd += 0.14 * bell((x - 0.12) / 0.06);       // sniff
+    if (r.v === 'N') eAdd += ph(r.eda, x);                           // spontaneous EDA response
+  }
+  // stacked answers saturate instead of piling up off the lanes
+  if (eAdd > 0.5) eAdd = 0.5 + 0.3 * Math.tanh((eAdd - 0.5) / 0.3);
+  cStep = 0.26 * Math.tanh(cStep / 0.26); hrAdd = 18 * Math.tanh(hrAdd / 18);
+  // suppression lasts at most 7 s in a row, then a guaranteed recovery (sigh) and a 6 s break
+  if (t < M.supBlock) { supMax = 0; apn = 0; }
+  if (supMax > 0.05) { if (M.supOn === null) M.supOn = t; if (t - M.supOn > 7) { M.supBlock = t + 6; M.supOn = null; sighWant = 1; supMax = 0; apn = 0; } }
+  else M.supOn = null;
+  ampF *= 1 - (1 - supAmp) * supMax; rateF *= (1 - 0.2 * supMax) * (1 - 0.97 * apn);
+  pBase = clamp(pBase, -0.1, 0.1);
+  if (sighWant && !M.cycQ.some(c => c.sigh)) M.cycQ.push({ a: jit(2.2, 0.08), r: 0.6, sigh: 1 }, { a: 1.3, r: 0.9 }, { a: 1.3, r: 0.95 });
+  if (M.cycQ.length > 4) M.cycQ.length = 4;
+  // spontaneous activity, kept away from answers so the story stays clean
+  const quiet = t - M.lastMarkT > 14 && t > M.baseEnd;
+  if (t > M.nextNS) { if (quiet && !M.stopped) reactions.push({ v: 'N', t0: t, eda: mkPh(rnd(0.03, 0.06), 0.8, 4, 0) }); M.nextNS = t + rnd(20, 60); }
+  if (t > M.nextArt) {
+    if (quiet) { const c = pick(['SW', 'SN', 'DB']); if (c === 'DB') M.cycQ.push({ a: 2, r: 0.8 }); else reactions.push({ v: c, t0: t }); notes.push({ type: 'code', s: total, txt: c }); M.nextArt = t + rnd(45, 90); }
+    else M.nextArt = t + rnd(6, 12);
+  }
+  if (t > M.nextSeat) { M.seatT = clamp(M.seatT + rnd(-0.03, 0.03), -0.04, 0.04); M.nextSeat = t + rnd(20, 40); }
+  M.arousal += (M.arousalT - M.arousal) * dt * 1.2;
+  // breathing
+  const rT = (SUBJ.rate + Math.sin(t * 2 * Math.PI / 45 + SUBJ.rPh) / 60) * M.cycRate * rateF;
+  M.rate += (rT - M.rate) * Math.min(1, dt / 0.35);
+  M.amp += (M.cycAmp * ampF - M.amp) * Math.min(1, dt / 0.3);
+  M.bBase += (pBase - M.bBase) * Math.min(1, dt / 0.6);
+  const prev = M.bPh; M.bPh += M.rate * dt;
+  if (Math.floor(M.bPh) !== Math.floor(prev)) { const c = M.cycQ.shift(); M.cycAmp = c ? c.a : jit(1, 0.08); M.cycRate = c ? c.r : 1; }
+  const pauseF = Math.min(0.12, 0.3 * M.rate), holdF = Math.min(0.08, 0.15 * M.rate), f2 = M.bPh % 1, f1 = ((M.bPh - 0.12 * M.rate) % 1 + 1) % 1;
+  const bs2 = breathShape(f2, holdF, pauseF), bs1 = breathShape(f1, holdF, pauseF);
+  const wander = 0.05 * Math.sin(2 * Math.PI * SUBJ.wF * t + SUBJ.wPh);
   // heart
-  const hrT = 70 + 2.5 * Math.sin(M.t * 0.31) + M.arousal * 8 + (R ? R.hr * env : 0);
-  M.hr += (hrT - M.hr) * dt * 0.9;
-  M.hPh += (M.hr / 60) * dt;
-  M.cBase += (((R ? R.base * env : 0) + M.arousal * 0.08) - M.cBase) * dt * 0.7;
-  // EDA: latency 1.5 s, sharp rise, slow recovery
-  let er = 0;
-  if (R && rT > 1.5) { const x = rT - 1.5; er = R.eda * (1 - Math.exp(-x / 0.9)) * Math.exp(-x / 7.5); }
-  M.edaResid *= Math.exp(-dt / 7.5); er += M.edaResid;   // a previous reaction keeps recovering smoothly
-  M.edaReact = er;
-  M.eda = 0.22 * Math.sin(M.t * 0.045) + 0.1 * Math.sin(M.t * 0.13 + 1) + M.arousal * 0.25 + er;
-  // small natural noise
-  M.n1 = M.n1 * 0.96 + (Math.random() - 0.5) * 0.02; M.n2 = M.n2 * 0.96 + (Math.random() - 0.5) * 0.02;
-  M.n3 = M.n3 * 0.995 + (Math.random() - 0.5) * 0.006; M.n4 = M.n4 * 0.9 + (Math.random() - 0.5) * 0.03;
-  const bf = M.bPh % 1, amp = R ? 1 + (R.amp - 1) * env : 1;
-  buf.p1[head] = (breathShape(bf) - 0.5) * M.bAmp + M.n1;
-  buf.p2[head] = (breathShape((bf + 0.03) % 1) - 0.5) * M.bAmp * 0.8 + M.n2;
-  buf.eda[head] = M.eda + M.n3;
-  buf.card[head] = (pulseShape(M.hPh % 1) - 0.4) * amp + M.cBase + M.n4;
+  const hrT = SUBJ.hr + 4 * Math.sin(2 * Math.PI * (M.bPh - 0.08)) + hrAdd + M.arousal * 5 + 1.5 * Math.sin(t * 0.07);
+  M.hr += (hrT - M.hr) * Math.min(1, dt / 0.7);
+  const hp = M.hPh; M.hPh += (M.hr / 60) * M.beatJ * dt;
+  if (Math.floor(M.hPh) !== Math.floor(hp)) { M.beatJ = 1 + rnd(-0.04, 0.04); M.beatH = jit(1, 0.06); }   // beat-to-beat jitter
+  M.cBase += (cStep - M.cBase) * Math.min(1, dt / 0.5);
+  // EDA
+  M.hab -= 0.02 / 30 * dt;
+  M.edaPh = eAdd;
+  // noise
+  for (let i = 0; i < 10; i++) N[i] = i & 1 ? N[i] * 0.995 + (Math.random() - 0.5) * 0.0016 : N[i] * 0.9 + (Math.random() - 0.5) * 0.004;
+  M.seat += (M.seatT - M.seat) * dt * 1.5;
+  const raw = {
+    p2: -0.3 + bs2 * SUBJ.a2 * M.amp + M.bBase + wander + pAdd + pJag + N[0] + N[1],
+    p1: -0.24 + bs1 * SUBJ.a1 * M.amp + M.bBase * 0.8 + wander * 0.8 + pAdd * 0.8 - pJag * 0.9 + N[2] + N[3],
+    eda: M.hab + 0.03 * Math.sin(t * 0.031 + 1) + 0.015 * Math.sin(t * 0.11) + eAdd + N[4] * 0.5 + N[5],
+    card: -0.06 + M.cBase + 0.04 * (bs2 * 2 - 1) + 0.02 * Math.sin(t * 0.05) + (pulseShape(M.hPh % 1) - 0.45) * SUBJ.pulse * pulseF * M.beatH + cJump + N[6] + N[7],
+    seat: M.seat + sAdd + 0.006 * (bs2 - 0.5) + N[8] * 1.5 + N[9],
+  };
+  // EDA "Auto": slowly recentres (τ ≈ 20 s); pen at the stop flat-tops, then recentres faster
+  if (M.edaCtr === null) M.edaCtr = raw.eda;
+  M.edaCtr += (raw.eda - M.edaCtr) * dt / 20;
+  // centering glide (C key)
+  if (M.ctrTo) { const u = sine((t - M.ctrT) / 0.6); LANES.forEach(l => { M.ctr[l.k] = M.ctrFrom[l.k] + (M.ctrTo[l.k] - M.ctrFrom[l.k]) * u; }); if (u >= 1) { M.ctrTo = null; M.edaCtr += M.ctr.eda; M.ema.eda -= M.ctr.eda; M.ctr.eda = 0; } }
+  const s0 = t - M.startT, wob = s0 >= 0 && s0 < 0.8 ? 0.1 * Math.exp(-4 * s0) * Math.sin(2 * Math.PI * 2.5 * s0) : 0;   // small settle wiggle on a restart only
+  LANES.forEach(l => {
+    const k = l.k, rv = k === 'eda' ? raw.eda - M.edaCtr : raw[k];
+    M.ema[k] += (rv - M.ema[k]) * dt / 2;
+    let v = (rv - M.ctr[k]) * Math.pow(2, (M.gain[k] - l.g) / 3) + wob;
+    if (k === 'eda') v += -0.1 + 0.02 * Math.sin(t * 0.41 + SUBJ.wPh) + 0.012 * Math.sin(t * 0.23 + 1.7) + (Math.random() - 0.5) * 0.008;
+    if (k === 'p2' || k === 'p1') { if (v > 0.25) v = 0.25 + 0.15 * Math.log(1 + (v - 0.25) / 0.15); }   // big sighs compress (never flat) near the lane top
+    if (k === 'eda') {
+      if (v > 0.47) { v = 0.47; M.stopT += dt; if (M.stopT > 0.4 && M.ctrBudget > 0) { const d = (raw.eda - M.edaCtr) * dt / 1.2; M.edaCtr += d; M.ctrBudget -= d; } } else { M.stopT = 0; M.ctrBudget = Math.min(0.2, M.ctrBudget + dt * 0.01); }
+      if (v < -0.47) { v = -0.47; M.edaCtr += (raw.eda - M.edaCtr) * dt / 1.2; }
+    }
+    M.last[k] = v;
+    buf[k][head] = v;
+  });
   head = (head + 1) % BUF; total++;
 }
-function sample(ch, back) { return buf[ch][(head - 1 - back + BUF * 2) % BUF]; }
+function sample(ch, back) { return back >= total ? NaN : buf[ch][(head - 1 - back + BUF * 2) % BUF]; }
+
+// prefill: run the simulator offscreen so the chart opens already full and the REC timer is mid-exam.
+// A restart (after X) keeps the trace running and only adds a dashed X line plus a 10 s BASELINE caption.
+function startSession(prefill) {
+  M.stopped = false; M.lastMarkT = -99; M.gain = { p2: 6, p1: 6, eda: 4, card: 3, seat: 2 }; M.ctr = { p2: 0, p1: 0, eda: 0, card: 0, seat: 0 }; M.ctrTo = null;
+  const d = new Date(), z = (n) => String(n).padStart(2, '0');
+  if (sess.q || !sess.no) sess.no++; sess.q = 0; sess.rows = [];
+  sess.caseNo = `${d.getFullYear()}-${z(d.getMonth() + 1)}${z(d.getDate())}-${z(d.getHours())}${z(d.getMinutes())}`;
+  sess.exam = 'I-' + sess.no; sess.acqt = null; renderAcqt();
+  if (prefill) {
+    for (let i = 0; i < 70 * SR; i++) stepModel();
+    sess.s = total - Math.round(rnd(150, 270) * SR);    // REC already at 02:30–04:30
+    M.baseEnd = M.t; M.startT = -99; M.cuffT = -99;
+  } else {
+    sess.s = total; M.baseEnd = M.t + 10; M.startT = M.t; M.cuffT = M.t;
+    notes.push({ type: 'X', s: total });
+    if (state && state.sound && ac) sndCuff();
+  }
+  renderTally();
+}
+
+// ===== examiner scoring (7-position scale, −3..+3 per channel) =====
+const MINUS = '\u2212';
+const sgn = (n) => (n > 0 ? '+' + n : n < 0 ? MINUS + (-n) : '0');
+function scoreFor(v, r) {
+  let pn, eda, cv;
+  if (v === 'L') { eda = pick([-2, -3, -3]); cv = pick([-1, -2]); pn = pick([-1, -2]); if (eda !== -3 && eda + cv + pn > -6) eda = -3; }
+  else if (v === 'T') { eda = pick([1, 2]); cv = pick([0, 1]); pn = pick([0, 1]); if (eda + cv + pn < 2) eda = 2; }
+  else if (r && r.kind === 'b') { eda = 0; cv = 0; pn = 0; }
+  else { eda = pick([-1, 0, 1]); cv = pick([-1, 0, 0, 1]); pn = pick([-1, 0, 0, 1]); }
+  return { pn, eda, cv, sum: pn + eda + cv };
+}
+function callFor(v) { return v === 'L' ? ['DI', 'Significant response', 'di'] : v === 'T' ? ['NDI', 'No significant response', 'ndi'] : ['INC', 'No opinion · retest', 'inc']; }
+function grandCall() {
+  const tot = sess.rows.reduce((a, m) => a + m.sc.sum, 0);
+  let spot = null;
+  sess.rows.forEach(m => { if (spot) return; [['pn', 'Pn'], ['eda', 'EDA'], ['cv', 'CV']].forEach(([k, n]) => { if (!spot && m.sc[k] === -3) spot = `spot ${m.label} ${n} ${MINUS}3`; }); });
+  const c = tot <= -6 ? ['DI', 'Deception Indicated', 'di', `total ${sgn(tot)}`] : spot ? ['DI', 'Deception Indicated', 'di', spot]
+    : tot >= 6 ? ['NDI', 'No Deception Indicated', 'ndi', `total ${sgn(tot)}`] : ['INC', 'Inconclusive', 'inc', ''];
+  return { tot, c };
+}
+function addMark(v, preview, ans) {
+  M.lastMarkT = M.t; sess.q++;
+  const r = addReaction(v), aq = sess.acqt;
+  const label = aq ? String(aq.n++) : 'R' + sess.q;
+  const mk = { type: 'mark', s: total, label, acqt: !!aq, ans: ans || MINUS, v, set: preview, sc: scoreFor(v, r),
+    note: v === 'L' ? 'SR' : v === 'T' ? 'NSR' : 'INC', noteS: total + (state.style === 'classic' ? 8 : 6) * SR, rowS: total + 8 * SR, rowDone: false };
+  notes.push(mk);
+  if (r.kind === 'b') { notes.push({ type: 'code', s: total + 12, txt: 'M' }); setTimeout(movementToast, 200); }
+  return mk;
+}
+function movementArtifact() { addReaction('MV'); notes.push({ type: 'code', s: total, txt: 'M' }); setTimeout(movementToast, 200); }
+let mvTimer = 0;
+function movementToast() { const el = $('mvToast'); el.classList.add('show'); clearTimeout(mvTimer); mvTimer = setTimeout(() => el.classList.remove('show'), 2500); }
+function centerPens() { M.ctrFrom = Object.assign({}, M.ctr); M.ctrTo = {}; LANES.forEach(l => { M.ctrTo[l.k] = M.ema[l.k]; }); M.ctrT = M.t; notes.push({ type: 'code', s: total, txt: 'CTR' }); }
+function setGain(k, d) { const o = M.gain[k], n = clamp(o + d, 1, 10); if (n === o) return; M.gain[k] = n; notes.push({ type: 'gain', s: total, txt: `${LANES.find(l => l.k === k).short} G ${o}\u2192${n}` }); }
+function checkNotes() {
+  for (let i = notes.length - 1; i >= 0; i--) {
+    const n = notes[i];
+    if (total - n.s > BUF) { notes.splice(i, 1); continue; }
+    if (n.type === 'mark' && !n.rowDone && total >= n.rowS) { n.rowDone = true; sess.rows.push(n); renderTally(); if (state.style === 'classic') $('tally').classList.add('show'); }
+  }
+}
+function renderTally() {
+  const rows = sess.rows, classic = state.style === 'classic';
+  const shown = rows.slice(classic ? -3 : -8);
+  $('tHead').textContent = 'Scores · 7-position · ' + (sess.caseNo || '');
+  $('tRows').innerHTML = shown.map(m => `<div class="t-r${m.set ? ' set' : ''}">${esc((m.label + '   ').slice(0, 4))} Pn ${sgn(m.sc.pn).padStart(2)}  EDA ${sgn(m.sc.eda).padStart(2)}  CV ${sgn(m.sc.cv).padStart(2)}  = ${sgn(m.sc.sum).padStart(2)}  ${m.note}</div>`).join('');
+  const tot = $('tTot');
+  if (!rows.length) { tot.textContent = 'No scored questions yet'; tot.className = 't-tot'; return; }
+  if (classic) { const m = rows[rows.length - 1], c = callFor(m.v); tot.textContent = `${m.label}: ${sgn(m.sc.sum)} · ${c[0]} · ${c[1]}`; tot.className = 't-tot ' + c[2]; }
+  else { const g = grandCall(); tot.textContent = `Total ${sgn(g.tot)} · ${g.c[0]}${g.c[3] ? ' (' + g.c[3] + ')' : ''} — ${g.c[1]}`; tot.className = 't-tot ' + g.c[2]; }
+}
 
 // ===== canvases =====
 const chart = $('chart'), cctx = chart.getContext('2d');
@@ -704,74 +952,156 @@ function fitCanvas(c) {
   const w = Math.round(c.clientWidth * DPR), h = Math.round(c.clientHeight * DPR);
   if (w && h && (c.width !== w || c.height !== h)) { c.width = w; c.height = h; }
 }
-const INK = { p1: '#1f2a44', p2: '#1d4fd8', eda: '#0f8a4a', card: '#d11f35' };
-const LABELS = { p1: 'PNEUMO 1 · thoracic', p2: 'PNEUMO 2 · abdominal', eda: 'EDA · skin conductance', card: 'CARDIO · pulse/BP' };
+const UIF = 'Tahoma, "Segoe UI", Verdana, sans-serif', MONO = 'Consolas, "JetBrains Mono", Menlo, monospace';
+const z2 = (n) => String(Math.floor(n)).padStart(2, '0');
+const mmss = (s) => z2(s / 60) + ':' + z2(s % 60);
+// draws the examiner chart into any 2D context (live canvas and the saved printout)
+function drawPoly(c, W, H, o) {
+  const HDR = o.header ? 24 : 0, RUL = 18, top = HDR, bot = H - RUL, LH = bot - top;
+  const pxs = o.pxs, pps = pxs / SR, penX = o.penX, end = o.end, narrow = W < 560;
+  const ts = (s) => penX - (end - 1 - s) * pps;             // sample index → x
+  c.fillStyle = '#FAFAF7'; c.fillRect(0, 0, W, H);
+  let y = top; const geo = {};
+  LANES.forEach(l => { const h = LH * l.share; geo[l.k] = { y0: y, h, mid: y + h / 2 }; y += h; });
+  // horizontal chart divisions (12.5% of lane)
+  c.lineWidth = 1; c.strokeStyle = '#EEF0F2'; c.beginPath();
+  LANES.forEach(l => { const g = geo[l.k]; for (let i = 1; i < 8; i++) { const yy = Math.round(g.y0 + g.h * i / 8) + 0.5; c.moveTo(0, yy); c.lineTo(W, yy); } });
+  c.stroke();
+  // vertical grid, anchored to session time so it scrolls with the trace
+  const tNow = (end - 1 - sess.s) / SR, secs = penX / pxs + 1;
+  for (const major of [false, true]) {
+    c.strokeStyle = major ? '#C9CDD2' : '#E6E8EB'; c.beginPath();
+    for (let s = Math.floor(tNow + (W - penX) / pxs); s > tNow - secs; s--) {
+      if ((s % 5 === 0) !== major) continue;
+      const x = Math.round(penX - (tNow - s) * pxs) + 0.5; c.moveTo(x, top); c.lineTo(x, bot);
+    }
+    c.stroke();
+  }
+  c.strokeStyle = '#D5D9DE'; c.beginPath();
+  LANES.forEach((l, i) => { if (i) { const yy = Math.round(geo[l.k].y0) + 0.5; c.moveTo(0, yy); c.lineTo(W, yy); } });
+  c.stroke();
+  // baseline strip + question bands (behind the traces)
+  const baseS = sess.s, baseE = baseS + 10 * SR, hasBase = notes.some(n => n.type === 'X' && n.s === sess.s);
+  notes.forEach(n => { if (n.type !== 'mark') return; const x = ts(n.s); if (x < -4 * pxs || x > W) return; c.fillStyle = 'rgba(154,160,166,0.15)'; c.fillRect(x - 3 * pxs, top, 3 * pxs, LH); });
+  // traces
+  c.save(); c.beginPath(); c.rect(0, top, W, LH); c.clip();
+  const nBack = Math.min(Math.ceil(penX / pps) + 2, BUF - 2, end);
+  const step = Math.max(1, Math.round(0.7 / pps));
+  c.lineJoin = 'round'; c.lineCap = 'round'; c.lineWidth = 1.6;
+  const tips = {};
+  LANES.forEach(l => {
+    const g = geo[l.k], b = buf[l.k]; let pen = false;
+    c.strokeStyle = l.col; c.lineWidth = l.lw; c.beginPath();
+    for (let k = 0; k < nBack; k += step) {
+      const idx = end - 1 - k; if (idx < 0) break;
+      const v = b[idx % BUF]; if (v !== v) { pen = false; continue; }
+      const x = penX - k * pps, yy = g.mid - v * g.h;
+      if (pen) c.lineTo(x, yy); else { c.moveTo(x, yy); pen = true; }
+      if (k === 0) tips[l.k] = yy;
+    }
+    c.stroke();
+  });
+  c.restore();
+  // pen line + tips
+  if (o.live) {
+    c.strokeStyle = '#9AA0A6'; c.lineWidth = 1; c.beginPath(); c.moveTo(Math.round(penX) + 0.5, top); c.lineTo(Math.round(penX) + 0.5, bot); c.stroke();
+    LANES.forEach(l => { if (tips[l.k] == null) return; c.fillStyle = l.col; c.beginPath(); c.arc(penX, clamp(tips[l.k], top + 2, bot - 2), 2.2, 0, Math.PI * 2); c.fill(); });
+  }
+  // annotations
+  const yLbl = top + 12;
+  c.textBaseline = 'alphabetic';
+  if (hasBase && end > baseS) {                              // baseline: plain grey caption above the ruler + thin start/end ticks
+    const x0 = ts(baseS), x1 = ts(Math.min(baseE, end));
+    if (x1 > -60) {
+      c.strokeStyle = '#9AA0A6'; c.lineWidth = 1; c.beginPath();
+      c.moveTo(Math.round(x0) + 0.5, bot - 12); c.lineTo(Math.round(x0) + 0.5, bot);
+      if (end >= baseE) { c.moveTo(Math.round(x1) + 0.5, bot - 12); c.lineTo(Math.round(x1) + 0.5, bot); }
+      c.stroke();
+      c.font = `10px ${UIF}`; c.fillStyle = '#80868B'; c.fillText('BASELINE', x0 + 4, bot - 3);
+    }
+  }
+  notes.forEach(n => {
+    const x = ts(n.s); if (x < -60 || x > W) return;
+    if (n.type === 'mark') {
+      c.strokeStyle = '#3C4043'; c.lineWidth = 1.2; c.beginPath(); c.moveTo(Math.round(x) + 0.5, top); c.lineTo(Math.round(x) + 0.5, bot); c.stroke();
+      c.font = `700 11px ${UIF}`; const lbl = n.label + ' ' + n.ans, tw = c.measureText(lbl).width;
+      c.fillStyle = 'rgba(250,250,247,0.9)'; c.fillRect(x + 2, yLbl - 10, tw + 4, 13);
+      c.fillStyle = '#202124'; c.fillText(lbl, x + 4, yLbl);
+      let nx = x + tw + 9;
+      if (n.set) { c.font = `700 9px ${UIF}`; const sw = c.measureText('SET').width + 6; c.fillStyle = '#D93025'; c.fillRect(nx, yLbl - 9, sw, 11); c.fillStyle = '#fff'; c.fillText('SET', nx + 3, yLbl); nx += sw + 4; }
+      if (n.acqt && n.v === 'L' && end >= n.noteS) {   // number test: circle the biggest EDA peak and name it
+        const g = geo.eda; let best = -9, bk = 0;
+        for (let s = n.s + SR; s < Math.min(end, n.s + 9 * SR); s++) { const v = buf.eda[s % BUF]; if (v > best) { best = v; bk = s; } }
+        const px = ts(bk), py = g.mid - best * g.h;
+        c.strokeStyle = '#B42318'; c.lineWidth = 1.6; c.beginPath(); c.ellipse(px, py + 4, Math.max(16, 1.6 * pxs), 14, 0, 0, Math.PI * 2); c.stroke();
+        c.font = `700 11px ${UIF}`; c.fillStyle = '#B42318'; c.fillText('ACQT' + n.label, px - 18, Math.max(g.y0 + 28, py - 14));
+      }
+      if (o.annot && end >= n.noteS) { c.font = `700 11px ${UIF}`; c.fillStyle = n.note === 'SR' ? '#B42318' : n.note === 'INC' ? '#B54708' : '#6B7280'; c.fillText(n.note, x + 4, yLbl + 13); }
+    } else if (n.type === 'code' || n.type === 'gain') {
+      c.font = `10px ${UIF}`; c.fillStyle = '#80868B';
+      c.fillText(n.txt, x + 3, n.type === 'gain' ? geo.eda.y0 + 24 : yLbl + 26);
+      c.strokeStyle = 'rgba(128,134,139,0.6)'; c.lineWidth = 1; c.beginPath(); c.moveTo(Math.round(x) + 0.5, yLbl + 16); c.lineTo(Math.round(x) + 0.5, yLbl + 29); c.stroke();
+    } else if (n.type === 'X' || n.type === 'XX') {
+      c.strokeStyle = '#3C4043'; c.setLineDash([3, 3]); c.lineWidth = 1; c.beginPath(); c.moveTo(Math.round(x) + 0.5, top); c.lineTo(Math.round(x) + 0.5, bot); c.stroke(); c.setLineDash([]);
+      c.font = `700 12px ${UIF}`; c.fillStyle = '#202124'; c.fillText(n.type, x + 4, yLbl);
+    }
+  });
+  // left gutter labels
+  c.font = `600 ${W < 900 ? 10 : 11}px ${UIF}`;
+  LANES.forEach(l => {
+    const g = geo[l.k], txt = narrow ? `${l.short} G${M.gain[l.k]}` : `${l.name}  G ${M.gain[l.k]}`, tw = c.measureText(txt).width;
+    c.fillStyle = 'rgba(250,250,247,0.85)'; c.fillRect(4, g.y0 + 4, tw + 8, 15);
+    c.strokeStyle = 'rgba(0,0,0,0.08)'; c.lineWidth = 1; c.strokeRect(4.5, g.y0 + 4.5, tw + 7, 14);
+    c.fillStyle = l.col; c.fillText(txt, 8, g.y0 + 15);
+  });
+  // bottom ruler
+  c.fillStyle = '#F1F3F4'; c.fillRect(0, bot, W, RUL);
+  c.strokeStyle = '#C9CDD2'; c.beginPath(); c.moveTo(0, bot + 0.5); c.lineTo(W, bot + 0.5); c.stroke();
+  c.strokeStyle = '#9AA0A6'; c.beginPath();
+  c.font = `10px ${MONO}`; c.fillStyle = '#6B7280';
+  for (let s = Math.floor(tNow); s > tNow - secs; s--) {
+    if (s < 0) break;
+    const x = Math.round(penX - (tNow - s) * pxs) + 0.5, maj = s % 5 === 0;
+    c.moveTo(x, bot); c.lineTo(x, bot + (maj ? 7 : 4));
+    if (maj && (pxs >= 18 || s % 10 === 0)) c.fillText(mmss(s), x + 2, bot + 15);
+  }
+  c.stroke();
+  // header bar
+  if (o.header) {
+    c.fillStyle = '#ECEEF1'; c.fillRect(0, 0, W, HDR);
+    c.strokeStyle = '#D5D9DE'; c.beginPath(); c.moveTo(0, HDR - 0.5); c.lineTo(W, HDR - 0.5); c.stroke();
+    const recS = Math.max(0, (end - sess.s) / SR), rec = z2(recS / 3600) + ':' + z2((recS / 60) % 60) + ':' + z2(recS % 60);
+    const cuff = M.t - M.cuffT < 1.2 && o.live ? 'Cuff inflating\u2026' : 'Cuff 62 mmHg';
+    const base = o.live && M.t < M.baseEnd && !M.stopped ? `BASELINE ${z2(Math.max(0, M.baseEnd - M.t))} s` : '';
+    const parts = narrow
+      ? [`Case ${sess.caseNo}`, '#REC', base || `Subject: ${subjName()}`]
+      : [`Case ${sess.caseNo}`, `Exam ${sess.exam}`, 'Examiner 014', `Subject: ${subjName()}`, '#REC', '10 mm/s', cuff, base].filter(Boolean);
+    let x = 8; c.font = `12px ${UIF}`; c.fillStyle = '#3C4043';
+    for (let i = 0; i < parts.length; i++) {
+      if (i) { c.font = `12px ${UIF}`; c.fillStyle = '#9AA0A6'; c.fillText('·', x + 3, 16); x += 12; }
+      if (parts[i] === '#REC') {
+        const on = M.stopped || !o.live || Math.floor(M.t * 2) % 2 === 0;
+        c.fillStyle = M.stopped ? '#9AA0A6' : '#D0021B'; if (on) { c.beginPath(); c.arc(x + 4, 12, 3.5, 0, Math.PI * 2); c.fill(); }
+        c.font = `700 12px ${UIF}`; c.fillText(M.stopped ? 'STOP' : 'REC', x + 11, 16); x += 11 + c.measureText(M.stopped ? 'STOP' : 'REC').width + 4;
+        c.font = `12px ${MONO}`; c.fillStyle = '#202124'; c.fillText(rec, x, 16); x += c.measureText(rec).width;
+      } else {
+        c.font = `${parts[i] === base ? '700 ' : ''}12px ${UIF}`; c.fillStyle = parts[i] === base ? '#1A73E8' : '#3C4043';
+        const tw = c.measureText(parts[i]).width; if (x + tw > W - 6) break; c.fillText(parts[i], x, 16); x += tw;
+      }
+    }
+  }
+}
+function chartGeom(W) {
+  const penX = Math.round(W * 0.85);
+  return { penX, pxs: clamp(penX / 60, 16, 40) };   // 60 s window on wide screens; fewer seconds on phones keeps lanes readable
+}
 function drawChart() {
   fitCanvas(chart);
   const W = chart.width / DPR, H = chart.height / DPR;
   if (!W || !H) return;
-  const c = cctx; c.setTransform(DPR, 0, 0, DPR, 0, 0);
-  const penX = Math.round(W * 0.82), secs = W < 500 ? 8 : 11, pps = penX / (secs * SR); // px per sample
-  // paper
-  c.fillStyle = '#f6f2e6'; c.fillRect(0, 0, W, H);
-  const off = (total * pps) % 10;
-  c.lineWidth = 1;
-  c.strokeStyle = 'rgba(45,140,120,0.13)'; c.beginPath();
-  for (let x = penX - off; x > -10; x -= 10) { c.moveTo(Math.round(x) + 0.5, 0); c.lineTo(Math.round(x) + 0.5, H); }
-  for (let x = penX - off + 10; x < W; x += 10) { c.moveTo(Math.round(x) + 0.5, 0); c.lineTo(Math.round(x) + 0.5, H); }
-  for (let y = 16; y < H; y += 10) { c.moveTo(0, y + 0.5); c.lineTo(W, y + 0.5); }
-  c.stroke();
-  const off5 = (total * pps) % 50;
-  c.strokeStyle = 'rgba(45,140,120,0.3)'; c.beginPath();
-  for (let x = penX - off5; x > -50; x -= 50) { c.moveTo(Math.round(x) + 0.5, 16); c.lineTo(Math.round(x) + 0.5, H); }
-  for (let x = penX - off5 + 50; x < W; x += 50) { c.moveTo(Math.round(x) + 0.5, 16); c.lineTo(Math.round(x) + 0.5, H); }
-  c.stroke();
-  // time strip: one tick per second
-  c.fillStyle = 'rgba(30,40,50,0.07)'; c.fillRect(0, 0, W, 16);
-  c.strokeStyle = 'rgba(30,40,50,0.45)'; c.beginPath();
-  const secOff = (total % SR) * pps;
-  for (let x = penX - secOff; x > 0; x -= SR * pps) { c.moveTo(x, 10); c.lineTo(x, 16); }
-  c.stroke();
-  // channel layout
-  const top = 18, avail = H - top - 6;
-  const lay = { p1: [0.13, 0.085], p2: [0.33, 0.07], eda: [0.6, 0.11], card: [0.84, 0.075] };
-  // question markers
-  c.font = '700 10px "JetBrains Mono", monospace';
-  for (let i = markers.length - 1; i >= 0; i--) {
-    const back = total - markers[i].s, x = penX - back * pps;
-    if (x < -40) { markers.splice(i, 1); continue; }
-    c.strokeStyle = 'rgba(60,60,60,0.55)'; c.setLineDash([4, 3]); c.beginPath(); c.moveTo(x + 0.5, 16); c.lineTo(x + 0.5, H); c.stroke(); c.setLineDash([]);
-    c.fillStyle = '#333'; c.fillText(markers[i].label, x + 3, 11);
-  }
-  // traces
-  const n = Math.min(Math.ceil(penX / pps) + 2, BUF - 1, total);
-  const step = Math.max(1, Math.floor(1 / pps / 1.5));
-  c.lineJoin = 'round'; c.lineCap = 'round';
-  const tips = {};
-  CH.forEach(ch => {
-    const [cy, a] = lay[ch], yc = top + avail * cy, amp = avail * a;
-    c.strokeStyle = INK[ch]; c.lineWidth = 1.5; c.beginPath();
-    for (let k = 0; k < n; k += step) {
-      const v = sample(ch, k), x = penX - k * pps, y = yc - v * amp * (ch === 'eda' ? 1 : ch === 'card' ? 1.6 : 1.5);
-      if (k === 0) { c.moveTo(x, y); tips[ch] = y; } else c.lineTo(x, y);
-    }
-    c.stroke();
-    // label
-    c.font = '600 9.5px "JetBrains Mono", monospace';
-    const lbl = LABELS[ch], tw = c.measureText(lbl).width;
-    c.fillStyle = 'rgba(246,242,230,0.85)'; c.fillRect(4, yc - avail * a * 1.55 - 9, tw + 6, 12);
-    c.fillStyle = INK[ch]; c.fillText(lbl, 7, yc - avail * a * 1.55);
-  });
-  // pen arms from pivots at the right edge
-  CH.forEach(ch => {
-    const [cy] = lay[ch], yc = top + avail * cy, ty = clamp(tips[ch] == null ? yc : tips[ch], top, H - 4);
-    c.strokeStyle = 'rgba(70,75,82,0.85)'; c.lineWidth = 2;
-    c.beginPath(); c.moveTo(W - 6, yc); c.lineTo(penX + 4, ty); c.stroke();
-    c.fillStyle = '#5b616a'; c.beginPath(); c.arc(W - 6, yc, 3.5, 0, Math.PI * 2); c.fill();
-    c.fillStyle = INK[ch]; c.beginPath(); c.arc(penX, ty, 2.6, 0, Math.PI * 2); c.fill();
-  });
-  // shade behind the pens
-  c.fillStyle = 'rgba(0,0,0,0.04)'; c.fillRect(penX + 6, 16, W - penX, H);
+  cctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+  const g = chartGeom(W);
+  drawPoly(cctx, W, H, { header: true, live: true, pxs: g.pxs, penX: g.penX, end: total, annot: state.annot });
 }
 function drawWave() {
   fitCanvas(wave);
@@ -785,22 +1115,50 @@ function drawWave() {
   c.stroke();
   const pps = W / (6 * SR), n = Math.min(Math.ceil(W / pps) + 1, total, BUF - 1);
   const col = phase === 'analyzing' || phase === 'result' ? (lastVerdictColor || '#39e6c8') : '#39e6c8';
-  // breathing (faint) and pulse (bright)
-  c.strokeStyle = 'rgba(57,230,200,0.3)'; c.lineWidth = 1.2; c.beginPath();
-  for (let k = 0; k < n; k += 2) { const x = W - k * pps, y = H * 0.78 - sample('p1', k) * H * 0.25; k ? c.lineTo(x, y) : c.moveTo(x, y); }
-  c.stroke();
-  c.strokeStyle = col; c.lineWidth = 2; c.shadowColor = col; c.shadowBlur = 8; c.beginPath();
-  for (let k = 0; k < n; k++) { const x = W - k * pps, y = H * 0.55 - (sample('card', k) - M.cBase * 0.6) * H * 0.42; k ? c.lineTo(x, y) : c.moveTo(x, y); }
-  c.stroke(); c.shadowBlur = 0;
+  const path = (ch, yc, sc) => { c.beginPath(); let pen = false; for (let k = 0; k < n; k++) { const v = sample(ch, k); if (v !== v) { pen = false; continue; } const x = W - k * pps, y = yc - v * sc; if (pen) c.lineTo(x, y); else { c.moveTo(x, y); pen = true; } } c.stroke(); };
+  c.strokeStyle = 'rgba(57,230,200,0.3)'; c.lineWidth = 1.2; path('p2', H * 0.8, H * 0.3);
+  c.strokeStyle = col; c.lineWidth = 2; c.shadowColor = col; c.shadowBlur = 8; path('card', H * 0.5, H * 0.9);
+  c.shadowBlur = 0;
 }
 let lastVerdictColor = null, lastReadout = 0;
 function updateReadouts(now) {
   if (now - lastReadout < 250) return; lastReadout = now;
   $('bpm').textContent = Math.round(M.hr);
-  const s = clamp(Math.round(14 + (M.hr - 70) * 1.9 + Math.max(0, M.eda) * 22 + M.edaReact * 18 + (Math.random() - 0.5) * 4), 3, 99);
+  const s = clamp(Math.round(14 + (M.hr - SUBJ.hr) * 2.2 + M.arousal * 20 + Math.max(0, M.edaPh) * 90 + (Math.random() - 0.5) * 4), 3, 99);
   $('stressPct').textContent = s + '%';
   const on = Math.round(s / 5);
   $('meter').querySelectorAll('i').forEach((el, i) => { el.className = i < on ? ('on' + (i >= 14 ? ' hi' : i >= 9 ? ' mid' : '')) : ''; });
+}
+
+// ===== printout (Save chart) =====
+function saveChart() {
+  const W = 1800, CH = 760, H = 1180, cv = document.createElement('canvas'); cv.width = W; cv.height = H;
+  const c = cv.getContext('2d');
+  c.fillStyle = '#fff'; c.fillRect(0, 0, W, H);
+  c.fillStyle = '#202124'; c.font = `700 30px ${UIF}`; c.fillText('POLYGRAPH CHART', 40, 56);
+  c.font = `16px ${UIF}`; c.fillStyle = '#3C4043';
+  const d = new Date();
+  const meta = [`Case ${sess.caseNo}`, `Exam ${sess.exam}`, `Subject: ${subjName()}`, 'Examiner 014', d.toLocaleString(), 'Instrument: 5-channel · 10 mm/s · Cuff 62 mmHg'];
+  c.fillText(meta.join('   ·   '), 40, 88);
+  c.save(); c.translate(40, 110);
+  c.beginPath(); c.rect(0, 0, W - 80, CH); c.clip();
+  const end = total, penX = W - 80 - 12, secsShown = clamp(Math.min(75, total / SR), 20, 75);
+  drawPoly(c, W - 80, CH, { header: false, live: false, pxs: penX / secsShown, penX, end, annot: true });
+  c.restore();
+  c.strokeStyle = '#9AA0A6'; c.lineWidth = 1; c.strokeRect(40.5, 110.5, W - 81, CH);
+  let y = 110 + CH + 46;
+  c.fillStyle = '#202124'; c.font = `700 18px ${UIF}`; c.fillText('Numerical evaluation (7-position scale)', 40, y); y += 30;
+  c.font = `16px ${MONO}`;
+  const rows = sess.rows.slice(-10);
+  if (!rows.length) { c.fillStyle = '#6B7280'; c.fillText('No scored questions on this chart.', 40, y); y += 24; }
+  rows.forEach(m => { c.fillStyle = '#202124'; c.fillText(`${(m.label + '    ').slice(0, 5)} Pn ${sgn(m.sc.pn).padStart(2)}   EDA ${sgn(m.sc.eda).padStart(2)}   CV ${sgn(m.sc.cv).padStart(2)}   = ${sgn(m.sc.sum).padStart(2)}   ${m.note}${m.set ? '   [SET · Puppet preview]' : ''}`, 40, y); y += 24; });
+  if (rows.length) { const g = grandCall(); c.font = `700 18px ${MONO}`; c.fillStyle = g.c[2] === 'di' ? '#B42318' : g.c[2] === 'ndi' ? '#137333' : '#B54708'; c.fillText(`Total ${sgn(g.tot)}  ·  ${g.c[0]}${g.c[3] ? ' (' + g.c[3] + ')' : ''} — ${g.c[1]}`, 40, y + 6); }
+  c.strokeStyle = '#3C4043'; c.beginPath(); c.moveTo(W - 640, H - 70); c.lineTo(W - 120, H - 70); c.stroke();
+  c.font = `14px ${UIF}`; c.fillStyle = '#5F6368'; c.fillText('Examiner signature', W - 640, H - 50);
+  c.fillText('Fib Finder · mosaicstudioshq.com/lie-detector-prank', 40, H - 30);
+  const name = `chart-${sess.caseNo}.png`;
+  cv.toBlob((b) => { if (!b) return; const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = name; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1500); });
+  notes.push({ type: 'code', s: total, txt: 'PRT' });
 }
 
 // ===== sound (WebAudio, generated) =====
@@ -823,6 +1181,14 @@ function sndTruth() { if (!audio()) return; const t = ac.currentTime + 0.02; ton
 function sndLie() {
   if (!audio()) return; const t = ac.currentTime + 0.02;
   for (let i = 0; i < 3; i++) { tone(180, t + i * 0.32, 0.26, 'sawtooth', 0.11, 150); tone(186, t + i * 0.32, 0.26, 'square', 0.05, 154); }
+}
+function sndTick() { if (audio()) { tone(2400, ac.currentTime + 0.005, 0.03, 'square', 0.025); } }
+function sndCuff() {   // cuff inflating: a soft 1.2 s "psssh"
+  if (!audio()) return;
+  const s = ac.createBufferSource(), f = ac.createBiquadFilter(), g = ac.createGain(), t = ac.currentTime;
+  s.buffer = noiseBuf(1.3); f.type = 'bandpass'; f.frequency.setValueAtTime(900, t); f.frequency.linearRampToValueAtTime(1600, t + 1.2); f.Q.value = 0.8;
+  g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(0.03, t + 0.1); g.gain.linearRampToValueAtTime(0.022, t + 1.0); g.gain.linearRampToValueAtTime(0, t + 1.25);
+  s.connect(f); f.connect(g); g.connect(ac.destination); s.start(t); s.stop(t + 1.3);
 }
 function sndInc() { if (!audio()) return; const t = ac.currentTime + 0.02; tone(440, t, 0.18, 'square', 0.05); tone(392, t + 0.24, 0.3, 'square', 0.05); }
 function feedOn() {
@@ -849,15 +1215,41 @@ function toggleSound() { state.sound = !state.sound; save(); renderSound(); if (
 $('soundBtn').onclick = toggleSound; $('fsSound').onclick = toggleSound;
 
 // ===== display style =====
-function setStyle(s) {
-  state.style = s === 'classic' ? 'classic' : 'verdict'; save();
+const STYLES = ['verdict', 'classic', 'chart'];
+function setStyle(s, fromUser) {
+  const prev = state.style;
+  state.style = STYLES.includes(s) ? s : 'verdict'; save();
   $('stage').dataset.style = state.style;
   document.querySelectorAll('.seg button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.style === state.style)));
-  if (state.style === 'verdict') $('stamp').classList.remove('show');
+  $('tools').classList.toggle('show', state.style !== 'verdict');
+  $('tally').classList.toggle('show', state.style === 'chart' ? !!state.panel : state.style === 'classic' && sess.rows.length > 0);
+  $('toolsHint').innerHTML = state.style === 'chart'
+    ? 'Chart only: ask a question, then <b>click or tap the chart</b> (or press <kbd>Space</kbd>) the moment they answer. <kbd>N</kbd> number test · <kbd>M</kbd> movement · <kbd>C</kbd> center · <kbd>P</kbd> scores · <kbd>A</kbd> notes · <kbd>S</kbd> save · <kbd>X</kbd> stop'
+    : state.style === 'classic' ? 'Hold the pad to mark the answer. <kbd>N</kbd> number test · <kbd>P</kbd> scores · <kbd>A</kbd> notes · <kbd>S</kbd> save chart' : '';
+  renderTally(); renderTag();
+  if (fromUser && prev !== state.style) audio();
 }
-document.querySelectorAll('.seg button').forEach(b => b.addEventListener('click', () => { if (phase === 'scanning' || phase === 'analyzing') return; setStyle(b.dataset.style); }));
+document.querySelectorAll('.seg button').forEach(b => b.addEventListener('click', () => { if (phase === 'scanning' || phase === 'analyzing') return; setStyle(b.dataset.style, true); }));
+$('fsStyle').onclick = () => { if (phase === 'scanning' || phase === 'analyzing') return; setStyle(STYLES[(STYLES.indexOf(state.style) + 1) % 3], true); };
+// Acquaintance (number) test: the subject secretly picks 3–7 and answers "No" to every number.
+// Unarmed, the machine picks one number at random (crypto RNG) and only that answer reacts; arming F still overrides.
+function toggleAcqt() {
+  if (state.style === 'verdict') return;
+  sess.acqt = sess.acqt ? null : { n: 3, target: 3 + randInt(5) };
+  if (sess.acqt) notes.push({ type: 'code', s: total, txt: 'ACQT' });
+  renderAcqt();
+}
+function renderAcqt() { const b = $('acqtBtn'); if (b) b.setAttribute('aria-pressed', String(!!sess.acqt)); sess.exam = sess.acqt ? 'ACQT' : 'I-' + sess.no; }
+function renderTools() { $('annBtn').setAttribute('aria-pressed', String(!!state.annot)); $('panelBtn').setAttribute('aria-pressed', String(!!state.panel)); }
+function toggleAnnot() { state.annot = !state.annot; save(); renderTools(); }
+function togglePanel() {
+  if (state.style === 'chart') { state.panel = !state.panel; save(); $('tally').classList.toggle('show', state.panel); }
+  else $('tally').classList.toggle('show');
+  renderTools();
+}
+$('acqtBtn').onclick = toggleAcqt; $('annBtn').onclick = toggleAnnot; $('panelBtn').onclick = togglePanel; $('saveBtn').onclick = saveChart;
 
-// ===== scan flow =====
+// ===== scan flow (verdict screen + classic polygraph) =====
 const RING = 295.3;
 function setRing(p) { $('ring').style.strokeDashoffset = (RING * (1 - clamp(p, 0, 1))).toFixed(1); }
 function setPhase(p) {
@@ -866,22 +1258,21 @@ function setPhase(p) {
   st.classList.toggle('scanning', p === 'scanning');
   st.classList.toggle('analyzing', p === 'analyzing');
 }
-let sessionNo = 1;
 function startScan(source) {
+  if (state.style === 'chart') return;
   if (phase === 'scanning' || phase === 'analyzing') return;
   if ($('verdict').classList.contains('open')) closeVerdict();
+  if (M.stopped) startSession();
   audio(); hideToast();
   scanSource = source; scanStart = performance.now();
-  $('stamp').classList.remove('show');
   lastPreview = null; renderTag();
   setPhase('scanning');
-  M.arousalT = 0.35 + Math.random() * 0.25;
+  M.arousalT = 0.3 + Math.random() * 0.2;
   $('padLbl').textContent = 'Scanning…';
   $('status').textContent = source === 'pointer' ? 'Keep holding… reading biometrics' : 'Reading biometrics…';
-  if (state.style === 'classic') feedOn();
 }
 function abortScan() {
-  setPhase('idle'); setRing(0); M.arousalT = 0; feedOff();
+  setPhase('idle'); setRing(0); M.arousalT = 0;
   $('padLbl').textContent = 'Hold to scan';
   $('status').textContent = 'Scan interrupted. Hold the pad until the ring fills.';
 }
@@ -891,26 +1282,26 @@ function tickScan(now) {
   if (scanSource === 'pointer' && !holdActive) { abortScan(); return; }
   const p = (now - scanStart) / SCAN_MS;
   setRing(p);
-  if (M.hPh - lastBlip >= 1) { lastBlip = Math.floor(M.hPh); sndBlip(); }
+  if (state.style === 'verdict' && M.hPh - lastBlip >= 1) { lastBlip = Math.floor(M.hPh); sndBlip(); }
   if (p >= 1) beginAnalysis();
 }
 function decide() {
   const r = randInt(100);
   return r < 12 ? 'I' : (randInt(2) ? 'T' : 'L');
 }
+function takeCall() {
+  const aq = state.style !== 'verdict' ? sess.acqt : null;
+  const wasSet = queue !== null, v = wasSet ? queue : aq ? (aq.n === aq.target ? 'L' : 'T') : decide();
+  queue = null;                                     // a call is used up by one answer
+  return { v, preview: wasSet && !hasPaid };
+}
 function beginAnalysis() {
-  const wasSet = queue !== null;
-  const v = wasSet ? queue : decide();
-  queue = null;                                     // the call is used up by this scan
-  const preview = wasSet && !hasPaid;
-  updateDot();
-  if (preview) renderTag('running', v);
+  const { v, preview } = takeCall();
+  if (preview) renderTag('running', v); else renderTag();
   setPhase('analyzing'); setRing(1);
-  M.arousalT = 0.15;
-  M.edaResid = M.edaReact; M.reactT = M.t + 0.2; M.reactType = v;
-  const label = 'Q' + (state.history.length + 1);
-  markers.push({ s: total, label });
-  $('padLbl').textContent = 'Analyzing…';
+  M.arousalT = 0;
+  if (state.style === 'classic') addMark(v, preview); else addReaction(v);   // verdict screen: the monitor reacts, no chart mark
+  $('padLbl').textContent = state.style === 'classic' ? 'Recording…' : 'Analyzing…';
   try { if (navigator.vibrate) navigator.vibrate(15); } catch (e) {}
   if (state.style === 'classic') runClassic(v, preview); else runVerdict(v, preview);
 }
@@ -948,38 +1339,63 @@ function closeVerdict() {
   ov.className = 'verdict';
   if (document.activeElement === ov || ov.contains(document.activeElement)) $('pad').focus({ preventScroll: true });
 }
-const STAMP = {
-  T: ['NO SIGNIFICANT RESPONSE – NO DECEPTION INDICATED', 't'],
-  L: ['SIGNIFICANT RESPONSE – DECEPTION INDICATED', 'l'],
-  I: ['INCONCLUSIVE – RETEST RECOMMENDED', 'i'],
-};
+// classic: the chart is the verdict. The examiner's score row appears once the reaction has peaked (~8 s).
 function runClassic(v, preview) {
+  sndTick();
   $('status').textContent = 'Recording response… stay still';
-  setTimeout(() => { if (v !== 'T') sndScratch(); }, 1700);
-  setTimeout(() => {
-    feedOff();
-    const [txt, cls] = STAMP[v], st = $('stamp');
-    st.className = 'stamp show ' + cls;
-    st.innerHTML = `${esc(txt)}<small>for fun · not a real test</small>`;
-    lastVerdictColor = v === 'T' ? '#27d77a' : v === 'L' ? '#ff3b4e' : '#ffb020';
-    if (v === 'T') sndTruth(); else if (v === 'L') { sndLie(); try { if (navigator.vibrate) navigator.vibrate([200, 80, 300]); } catch (e) {} } else sndInc();
-    finish(v, preview);
-  }, reduceMotion ? 2500 : 7200);
+  setTimeout(() => { $('status').textContent = 'Scoring…'; }, reduceMotion ? 1500 : 6000);
+  setTimeout(() => { finish(v, preview); }, reduceMotion ? 2500 : 8100);
 }
-function finish(v, preview) {
-  setPhase('result'); setRing(0); M.arousalT = 0;
+function recordResult(v, preview) {
   state.history.push({ v, set: preview ? 1 : 0, q: currentQ.slice(0, 120), who: subjName(), t: Date.now() });
   if (state.history.length > 300) state.history = state.history.slice(-300);
   save();
   if (preview) lastPreview = v;
-  renderTag();
+  renderTag(); renderHistory();
+}
+function finish(v, preview) {
+  setPhase('result'); setRing(0); M.arousalT = 0;
+  recordResult(v, preview);
   $('padLbl').textContent = 'Hold to scan';
   $('status').textContent = v === 'I' ? 'Inconclusive. Hold the pad to scan again.' : 'Next question? Hold the pad to scan again.';
-  sessionNo = state.history.length + 1; renderRec();
-  renderHistory();
 }
 function renderRec() { $('recLbl').textContent = 'REC · Q' + String(state.history.length + 1).padStart(2, '0'); $('subjLbl').textContent = 'Subject: ' + subjName(); }
 $('verdict').addEventListener('click', (e) => { if (e.target.closest('#vTag')) { openModal(); return; } closeVerdict(); });
+
+// ===== CHART ONLY (operator mode): any click / tap on the chart = answer mark =====
+function markAnswer(plus) {
+  if (state.style !== 'chart') return;
+  audio();
+  if (M.stopped) { startSession(); return; }
+  if (M.t < M.baseEnd) return;                       // baseline strip still running
+  if (M.t - M.lastMarkT < 1) return;                 // ignore taps within 1 s of the previous mark
+  const { v, preview } = takeCall();
+  lastPreview = null;
+  addMark(v, preview, plus ? '+' : MINUS);
+  sndTick();
+  try { if (navigator.vibrate) navigator.vibrate(10); } catch (e) {}
+  recordResult(v, preview);
+}
+function stopChart() {
+  if (M.stopped) return;
+  notes.push({ type: 'XX', s: total }); M.stopped = true;
+  $('tally').classList.add('show');
+}
+let lastZoneAt = 0, twoFingerAt = 0;   // ignore the synthetic click that follows a hidden-zone tap
+(function () {
+  const st = $('stage');
+  st.addEventListener('touchstart', (e) => {
+    if (state.style !== 'chart' || e.touches.length !== 2) return;
+    twoFingerAt = performance.now(); toggleAnnot();
+  }, { passive: true });
+  st.addEventListener('click', (e) => {
+    if (state.style !== 'chart') return;
+    if (e.target.closest('button, a, input, .zone, .ptag')) return;
+    const now = performance.now();
+    if (now - lastZoneAt < 450 || now - twoFingerAt < 700) return;
+    markAnswer(e.shiftKey);
+  });
+})();
 
 // pad: press and hold
 (function () {
@@ -996,17 +1412,18 @@ $('verdict').addEventListener('click', (e) => { if (e.target.closest('#vTag')) {
 })();
 
 // ===== Puppet Mode calls =====
-// Paid: zero visible trace (only a 3px private dot). Free: the same controls work as a demo, but a red
-// preview tag stays on screen and history marks the result SET, so it can't fool anyone.
-function updateDot() { $('pdot').classList.toggle('on', hasPaid && queue !== null); renderTag(); }
+// Paid: zero visible trace. Free: the same controls work as a demo, but a red preview tag stays on screen and
+// the history, the chart mark and the score row are flagged SET, so it can't fool anyone.
+function updateDot() { renderTag(); }
 function renderTag(ph, v) {
   const tag = $('ptag');
   if (hasPaid) { tag.classList.remove('show'); tag.textContent = ''; return; }
+  const noun = state.style === 'chart' ? 'answer' : 'verdict';
   let msg = '';
-  if (ph === 'running') msg = `Preview: Puppet Mode set this verdict to ${WORD[v]}`;
-  else if (queue) msg = `Preview: Puppet Mode set next verdict to ${WORD[queue]}`;
+  if (ph === 'running') msg = `Preview: Puppet Mode set this ${noun} to ${WORD[v]}`;
+  else if (queue) msg = `Preview: Puppet Mode set next ${noun} to ${WORD[queue]}`;
   else if (phase === 'analyzing' && tag.classList.contains('show')) return;   // keep the running tag
-  else if (lastPreview) msg = `Preview: Puppet Mode set this verdict to ${WORD[lastPreview]}`;
+  else if (lastPreview) msg = `Preview: Puppet Mode set this ${noun} to ${WORD[lastPreview]}`;
   if (!msg) { tag.classList.remove('show'); tag.textContent = ''; return; }
   tag.innerHTML = `${esc(msg)} · <u>Unlock to hide this tag</u>`;
   tag.setAttribute('aria-label', msg + '. Unlock Puppet Mode to hide this tag.');
@@ -1016,10 +1433,12 @@ let triedToast = false;
 function call(v) {
   if (v === 'clear') { queue = null; lastPreview = null; } else queue = v;   // replaces any existing call
   try { if (navigator.vibrate) navigator.vibrate(v === 'clear' ? [6, 40, 6] : 8); } catch (e) {}
-  updateDot();
+  renderTag();
   if (!hasPaid && v !== 'clear' && !triedToast && !document.body.classList.contains('fsmode')) {
     triedToast = true;
-    toast('Puppet Mode preview: scan now and the verdict lands on your call. Free previews show a red tag; unlock to hide it.', 7000, { label: 'Unlock Puppet Mode', fn: openModal });
+    toast(state.style === 'chart'
+      ? 'Puppet Mode preview: click the chart when they answer and the lines react your way. Free previews show a red tag; unlock to hide it.'
+      : 'Puppet Mode preview: scan now and the verdict lands on your call. Free previews show a red tag; unlock to hide it.', 7000, { label: 'Unlock Puppet Mode', fn: openModal });
   }
 }
 // hidden zones (phone): top corners = tap; side edges = hold
@@ -1056,18 +1475,29 @@ document.addEventListener('keydown', (e) => {
   if (typingTarget(e.target) || e.ctrlKey || e.metaKey || e.altKey) return;
   const k = e.key;
   if (k === 'S' && e.shiftKey) { e.preventDefault(); toggleStealth(); return; }
-  const lk = k.toLowerCase();
+  const lk = k.toLowerCase(), chartish = state.style !== 'verdict', fs = document.body.classList.contains('fsmode');
   if (lk === 't') { e.preventDefault(); call('T'); return; }
   if (lk === 'f' || lk === 'l') { e.preventDefault(); call('L'); return; }
   if (lk === 'i') { e.preventDefault(); call('I'); return; }
   if ((k === 'Backspace' || k === 'Delete') && (queue || lastPreview)) { e.preventDefault(); call('clear'); return; }
-  if (k === 'Escape') { if ($('verdict').classList.contains('open')) closeVerdict(); else if (document.body.classList.contains('fsmode')) exitFs(); return; }
+  if (chartish && !e.repeat) {
+    if (k === 's') { e.preventDefault(); saveChart(); return; }
+    if (lk === 'p') { e.preventDefault(); togglePanel(); return; }
+    if (lk === 'a') { e.preventDefault(); toggleAnnot(); return; }
+    if (lk === 'c') { e.preventDefault(); centerPens(); return; }
+    if (lk === 'm') { e.preventDefault(); movementArtifact(); return; }
+    if (lk === 'n') { e.preventDefault(); toggleAcqt(); return; }
+    if (lk === 'x' && state.style === 'chart') { e.preventDefault(); stopChart(); return; }
+    if ((k === 'ArrowUp' || k === 'ArrowDown') && fs) { e.preventDefault(); setGain('eda', k === 'ArrowUp' ? 1 : -1); return; }
+  }
+  if (k === 'Escape') { if ($('verdict').classList.contains('open')) closeVerdict(); else if (fs) exitFs(); return; }
   if (k === ' ' || k === 'Enter') {
     if (e.repeat) { e.preventDefault(); return; }
     const t = e.target;
     const onCtl = t && t !== $('pad') && t !== $('verdict') && (t.tagName === 'BUTTON' || t.tagName === 'A' || t.tagName === 'SUMMARY');
     if (onCtl) return;
     e.preventDefault();
+    if (state.style === 'chart') { markAnswer(e.shiftKey); return; }
     if ($('verdict').classList.contains('open')) { closeVerdict(); return; }
     startScan('key');
   }
@@ -1083,7 +1513,7 @@ function enterFs() {
     else if (el.webkitRequestFullscreen) el.webkitRequestFullscreen();
   } catch (e) {}
   try { if (screen.orientation && screen.orientation.lock) screen.orientation.lock('any').catch(() => {}); } catch (e) {}
-  setTimeout(() => $('pad').focus({ preventScroll: true }), 60);
+  setTimeout(() => (state.style === 'chart' ? $('stage') : $('pad')).focus({ preventScroll: true }), 60);
 }
 function exitFs() {
   document.body.classList.remove('fsmode');
@@ -1126,7 +1556,6 @@ function openModal() {
 function closeModal() { $('accessModal').classList.remove('open'); if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true }); }
 $('accessModal').addEventListener('click', (e) => { if (e.target === $('accessModal') || e.target.closest('[data-close]')) closeModal(); });
 $('puppetBtn').onclick = openModal;
-let lastZoneAt = 0;   // ignore the synthetic click that follows a hidden-zone tap
 $('ptag').addEventListener('click', () => { if (performance.now() - lastZoneAt > 500) openModal(); });
 $('stealthOnBtn').onclick = () => { closeModal(); setStealth(true); };
 $('tryBtn').onclick = () => {
@@ -1215,21 +1644,22 @@ let lastT = performance.now(), acc = 0;
 function loop(now) {
   let dt = (now - lastT) / 1000; lastT = now;
   if (dt > 0.1) dt = 0.1;
-  acc += dt;
-  while (acc >= 1 / SR) { stepModel(); acc -= 1 / SR; }
+  if (!M.stopped) { acc += dt; while (acc >= 1 / SR) { stepModel(); acc -= 1 / SR; } } else acc = 0;
+  checkNotes();
   tickScan(now);
   if (!document.hidden) {
-    if (state.style === 'classic') drawChart(); else { drawWave(); updateReadouts(now); }
+    if (state.style === 'verdict') { drawWave(); updateReadouts(now); } else drawChart();
   }
   requestAnimationFrame(loop);
 }
 window.addEventListener('resize', () => { DPR = Math.min(2, window.devicePixelRatio || 1); });
 
 // ===== init =====
-for (let i = 0; i < SR * 12; i++) stepModel();   // pre-fill the chart with calm baseline
-renderSound(); renderCats(); renderQ(); setStyle(state.style); renderHistory(); setRing(0);
+startSession(true);   // chart opens already full, mid-exam
+renderSound(); renderCats(); renderQ(); setStyle(state.style); renderTools(); renderHistory(); setRing(0);
 requestAnimationFrame(loop);
 initAccess();
 </script>
+
 </body>
 </html>
