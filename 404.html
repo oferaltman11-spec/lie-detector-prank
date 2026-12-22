@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Page not found – Fib Finder</title>
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@700&family=DM+Sans:opsz,wght@9..40,400;9..40,600&display=swap" rel="stylesheet">
+<style>
+  body { font-family: "DM Sans", system-ui, sans-serif; background: #0a0e14; color: #e8f1f5; line-height: 1.6; margin: 0; }
+  .wrap { max-width: 720px; margin: 0 auto; padding: 1rem 1.2rem 4rem; }
+  a { color: #39e6c8; }
+  .logo { display: inline-flex; align-items: center; gap: 8px; font-family: "Chakra Petch", sans-serif; font-weight: 700; font-size: 1.3rem; text-decoration: none; color: #e8f1f5; }
+  .logo img { width: 30px; height: 30px; border-radius: 8px; }
+  h1 { font-family: "Chakra Petch", sans-serif; font-size: 2.2rem; margin: 2rem 0 0.5rem; }
+  h2 { font-size: 1.1rem; margin-top: 1.6rem; }
+  p, li { color: #a9bac6; }
+  .btn { display: inline-block; background: #39e6c8; color: #04201b; text-decoration: none; font-weight: 700; padding: 12px 20px; border-radius: 12px; margin-top: 1rem; }
+</style>
+</head>
+<body><div class="wrap">
+<a class="logo" href="./"><img src="apple-touch-icon.png" alt="" width="30" height="30">Fib Finder</a>
+
+<h1>404: that's no fib.</h1>
+<p>This page really doesn't exist. Let's get you back to the scanner.</p>
+<a class="btn" id="home" href="./">Back to the lie detector</a>
+<script>
+// 404.html can be served at any depth; point links at the site root (first path segment on github.io / mosaicstudioshq.com)
+(function(){var seg=location.pathname.split('/').filter(Boolean);var root=((location.hostname.endsWith('github.io')||/(^|\.)mosaicstudioshq\.com$/.test(location.hostname))&&seg.length)?'/'+seg[0]+'/':'/';
+document.querySelectorAll('a[href="./"]').forEach(function(a){a.href=root;});
+document.querySelectorAll('img').forEach(function(i){i.src=root+'apple-touch-icon.png';});
+document.querySelector('link[rel=icon]').href=root+'favicon-32.png';})();
+</script>
+
+</div></body></html>
